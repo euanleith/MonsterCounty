@@ -1,5 +1,7 @@
+using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Combat.TurnResults;
+using MonsterCounty.Combat;
 using MonsterCounty.Combat.UI;
 
 namespace MonsterCounty.Actor.Controllers
@@ -14,9 +16,9 @@ namespace MonsterCounty.Actor.Controllers
             return new WaitForInputResult();
         }
 		
-        public override TurnResult ResolveTurn(int actionIndex, int targetIndex)
+        public override TurnResult ResolveTurn(CombatAction action, Target target)
         {
-            CombatActor actorToDie = Actions[actionIndex].Do(targetIndex);
+            CombatActor actorToDie = action.Do(target);
             if (actorToDie != null) return new ActorToDieResult(actorToDie);
             if (Party.HoldingTheLine == this) return new RunResult();
             return new PassResult();

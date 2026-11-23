@@ -1,5 +1,6 @@
 using System;
 using Godot;
+using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.UI;
 
 namespace MonsterCounty.Combat.UI
@@ -28,7 +29,8 @@ namespace MonsterCounty.Combat.UI
 		
 		private void LoadActionButton(Button button, int index)
 		{
-			button.Pressed += () => _context.Ui.OnActionButtonPressed(index);
+			CombatAction action = _context.CurrentPlayer.CombatController.Actions[index];
+			button.Pressed += () => _context.Ui.OnActionButtonPressed(action);
 		}
 
 		private void RebindActionButton(Button button, int index)

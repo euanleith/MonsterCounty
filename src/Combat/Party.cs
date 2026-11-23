@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,6 +30,11 @@ namespace MonsterCounty.Combat
 				.Select((member, i) => new { member, i })
 				.Where(x => x.member != exclude)
 				.FirstOrDefault(x => x.member.CombatController.CombatPosition == position)?.i ?? -1;
+		}
+
+		public CombatActor Get(CombatPosition position)
+		{
+			return _members .FirstOrDefault(x => x.CombatController.CombatPosition == position);
 		}
 
 		public void Load(List<CombatActorState> state)
@@ -89,6 +95,13 @@ namespace MonsterCounty.Combat
 				.Select(x => x.index)
 				.ToList();
 		}
+		
+		public int CountAliveMembers()
+		{
+			return _members
+				.Select((member, index) => new { member, index })
+				.Count(x => x.member.CombatController.IsAlive);
+		}
 
 		public bool IsDefeated()
 		{
@@ -110,6 +123,11 @@ namespace MonsterCounty.Combat
 			CombatActor swap = _members[IndexOf(actorController.CombatPosition, actor)];
 			(actor.Position, swap.Position) = (swap.Position, actor.Position);
 			swap.CombatController.CombatPosition = templatePosition;
+		}
+		
+		public bool IsPlayerParty()
+		{
+			return _members.Any(member => member is CombatPlayer);
 		}
 	}
 }

@@ -5,6 +5,6 @@ namespace MonsterCounty.Combat
         Front,
         Back,
         Left,
-        Right,
+        Right
     }
 }

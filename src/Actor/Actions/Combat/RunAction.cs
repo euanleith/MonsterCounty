@@ -1,13 +1,14 @@
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
+using MonsterCounty.Combat;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
     [GlobalClass]
     public partial class RunAction : CombatAction
     {
-        public override CombatActor Do(double delta)
+        public override CombatActor Do(Target target)
         {
             GD.Print($"{Actor.Name} holding the line");
             Self.Party.HoldingTheLine = Self;
@@ -20,7 +21,7 @@ namespace MonsterCounty.Actor.Actions.Combat
                     combatController.Focus = Self;
                 }
             }
-            return base.Do(delta);
+            return base.Do(target);
         }
     }
 }

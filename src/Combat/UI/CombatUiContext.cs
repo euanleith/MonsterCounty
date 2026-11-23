@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.Actor.Combat;
 
 namespace MonsterCounty.Combat.UI
@@ -7,8 +9,9 @@ namespace MonsterCounty.Combat.UI
         public CombatUi Ui;
         public Party PlayerParty;
         public Party EnemyParty;
+        public List<CombatActor> PossibleTargets;
         public CombatPlayer CurrentPlayer;
-        public int SelectedAction;
-        public int SelectedTarget;
+        public CombatAction SelectedAction;
+        public Target SelectedTarget;
     }
 }

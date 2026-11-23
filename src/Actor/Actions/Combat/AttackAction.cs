@@ -1,6 +1,7 @@
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
+using MonsterCounty.Combat;
 using MonsterCounty.Utilities;
 
 namespace MonsterCounty.Actor.Actions.Combat
@@ -8,19 +9,18 @@ namespace MonsterCounty.Actor.Actions.Combat
     [GlobalClass]
     public partial class AttackAction : CombatAction
     {
-        public override CombatActor Do(double delta)
+        public override CombatActor Do(Target target)
         {
-            int index = (int)delta;
-            CombatController opponent = Self.Opponents.Get(index).CombatController;
+            CombatController opponent = target.CombatActor.CombatController;
             if (Self.Focus != null)
             {
                 GD.Print($"{Actor.Name} focused on {Self.Focus.Actor.Name}");
                 opponent = Self.Focus;
-                index = Self.Opponents.IndexOf(opponent.Actor);
+                target.CombatActor = opponent.Actor;
             }
             GD.Print($"{Actor.Name} attacking {opponent.Actor.Name}");
             if (RollToHit(opponent)) opponent.CurrentHealth -= RollDamage();
-            return base.Do(index);
+            return base.Do(target);
         }
 
         private bool RollToHit(CombatController opponent)

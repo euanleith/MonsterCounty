@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Godot;
+using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Combat.TurnResults;
 using MonsterCounty.Actor.Controllers;
@@ -54,10 +55,10 @@ namespace MonsterCounty.Combat
 			NextTurn();
 		}
 
-		public void ResolveTurn(CombatPlayer player, int actionIndex, int targetIndex)
+		public void ResolveTurn(CombatPlayer player, CombatAction action, Target target)
 		{
 			CombatController combatController = player.CombatController;
-			TurnResult result = combatController.ResolveTurn(actionIndex, targetIndex);
+			TurnResult result = combatController.ResolveTurn(action, target);
 			switch (result)
 			{
 				case ActorToDieResult r:

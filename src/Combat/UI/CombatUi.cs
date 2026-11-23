@@ -1,4 +1,6 @@
+using System.Linq;
 using Godot;
+using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Model;
 
@@ -54,17 +56,14 @@ namespace MonsterCounty.Combat.UI
 			_currentCombatPhase = state;
 		}
 
-		public void OnActionButtonPressed(int actionIndex)
+		public void OnActionButtonPressed(CombatAction action)
 		{
-			_context.SelectedAction = actionIndex;
-			if (actionIndex == 0) // todo any better way? i want to only go to _chooseTargetScene when 'Attack' action is selected
-			{
-				ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
-			} 
-			else
-			{
-				OnTargetSelected();
-			}
+			_context.SelectedAction = action;
+			_context.PossibleTargets = action.Targets.GetPossibleTargets(
+				_context.EnemyParty.ToList(), 
+				_context.PlayerParty.ToList());
+			if (_context.PossibleTargets.Count > 0) ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
+			else OnTargetSelected();
 		}
 
 		public void OnTargetSelected()

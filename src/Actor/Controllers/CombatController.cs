@@ -14,21 +14,21 @@ using static MonsterCounty.Utilities.SceneUtilities;
 
 namespace MonsterCounty.Actor.Controllers
 {
-	public abstract partial class CombatController : ActionController<CombatActor, CombatActor, CombatAction, double>
+	public abstract partial class CombatController : ActionController<CombatActor, CombatActor, CombatAction, Target>
 	{
 		[Export] public override Array<CombatAction> Actions { get; protected set; } = [];
 		[Export] protected override Decision<
-			ActionController<CombatActor, CombatActor, CombatAction, double>, 
+			ActionController<CombatActor, CombatActor, CombatAction, Target>, 
 			CombatActor, 
 			CombatActor, 
 			CombatAction, 
-			double
+			Target
 		> Decision { get; set; } = new FirstDecision<
-			ActionController<CombatActor, CombatActor, CombatAction, double>,
+			ActionController<CombatActor, CombatActor, CombatAction, Target>,
 			CombatActor, 
 			CombatActor, 
 			CombatAction, 
-			double>();
+			Target>();
 		[Export] public int MaxHealth;
 		[Export] public CombatPosition CombatPosition;
 		[Export] public Weapon Weapon = new();
@@ -87,17 +87,18 @@ namespace MonsterCounty.Actor.Controllers
 			return new PassResult(); // shouldn't be returned
 		}
 		
-		public virtual TurnResult ResolveTurn(int actionIndex, int targetIndex) => null;
+		public virtual TurnResult ResolveTurn(CombatAction action, Target target) => null;
 		
-		public CombatActor TakeTurn(double delta)
+		public CombatActor TakeTurn()
 		{
+			Target target = null;
 			var decision = Decision.Choose(this);
 			if (decision is CombatChoice combatDecision)
 			{
 				ChangePosition(combatDecision.CombatPosition);
-				delta = combatDecision.Target;
+				target = combatDecision.Target;
 			}
-			return decision.Action.Do(delta);
+			return decision.Action.Do(target);
 		}
 		
 		public bool ChangePosition(CombatPosition position)

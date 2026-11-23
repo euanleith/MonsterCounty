@@ -1,13 +1,15 @@
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
+using MonsterCounty.Combat;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
 	[GlobalClass]
-	public abstract partial class CombatAction : ControllerAction<CombatActor, CombatActor, double>
+	public abstract partial class CombatAction : ControllerAction<CombatActor, CombatActor, Target>
 	{
 		[Export] public string Name;
+		[Export] public Targets Targets = new();
 		
 		protected CombatController Self;
 
@@ -17,11 +19,11 @@ namespace MonsterCounty.Actor.Actions.Combat
 			Self = actor.CombatController;
 		}
 		
-		public override CombatActor Do(double delta)
+		public override CombatActor Do(Target target)
 		{
-			int index = (int)delta;
 			if (Self.CurrentHealth <= 0) return Actor;
-			if (Self.Opponents.Get(index).CombatController.CurrentHealth <= 0) return Self.Opponents.Get(index);
+			if (target == null) return null;
+			if (target.CombatActor.CombatController.CurrentHealth <= 0) return target.CombatActor;
 			return null;
 		}
 	}
