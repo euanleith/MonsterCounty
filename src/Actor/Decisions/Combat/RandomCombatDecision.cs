@@ -21,7 +21,8 @@ namespace MonsterCounty.Actor.Decisions.Combat
         
         private Target GetRandomTarget(CombatController combatController, CombatAction action)
         {
-            var targets = action.Targets.GetPossibleTargets(
+            if (action.GetType() != typeof(TargetAction)) return null;
+            var targets = ((TargetAction)action).Targets.GetPossibleTargets(
                 combatController.Party.ToList(), combatController.Opponents.ToList());
             var target = targets[Rand.Next(targets.Count)];
             return new Target { CombatActor = target };

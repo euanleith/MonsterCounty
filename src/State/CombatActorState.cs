@@ -1,15 +1,15 @@
+using System.Collections.Generic;
 using MonsterCounty.Actor.Combat;
-using MonsterCounty.Actor.Controllers;
 using MonsterCounty.Actor.World;
 using MonsterCounty.Combat;
+using MonsterCounty.Combat.Attributes;
 using static MonsterCounty.Utilities.SceneUtilities;
 
 namespace MonsterCounty.State
 {
 	public struct CombatActorState
 	{
-		public readonly int MaxHealth;
-		public readonly int CurrentHealth;
+		public readonly Dictionary<AttributeType, Attribute> Attributes;
 		public readonly string[] ActionResourcePaths;
 		public readonly string WorldPath;
 		public readonly CombatPosition CombatPosition;
@@ -18,8 +18,7 @@ namespace MonsterCounty.State
 		public CombatActorState(CombatActor combatActor, WorldActor worldActor=null) : this()
 		{
 			var combatController = combatActor.CombatController;
-			MaxHealth = combatController.MaxHealth;
-			CurrentHealth = combatController.CurrentHealth;
+			Attributes =  combatController.Attributes;
 			ActionResourcePaths = new string[combatController.Actions.Count];
 			for (var i = 0; i < combatController.Actions.Count; i++)
 			{

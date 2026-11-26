@@ -9,9 +9,9 @@ namespace MonsterCounty.Combat.UI
         public CombatUi Ui;
         public Party PlayerParty;
         public Party EnemyParty;
-        public List<CombatActor> PossibleTargets;
         public CombatPlayer CurrentPlayer;
-        public CombatAction SelectedAction;
+        public TargetAction SelectedAction;
+        public List<CombatActor> PossibleTargets;
         public Target SelectedTarget;
     }
 }

@@ -4,6 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://crlb6673y01ua" path="res://scenes/world/portal.tscn" id="2_0ijuf"]
 [ext_resource type="PackedScene" uid="uid://8wgc112a71tx" path="res://scenes/world/spawn.tscn" id="3_p74li"]
 [ext_resource type="PackedScene" uid="uid://ddn1j18ymh155" path="res://scenes/actor/world/world_enemy.tscn" id="4_p74li"]
+[ext_resource type="Script" uid="uid://dhm7pgoyfb35i" path="res://src/Actor/Decisions/Combat/RandomCombatDecision.cs" id="5_1t6a0"]
+[ext_resource type="Script" uid="uid://dbajdofql4vaa" path="res://src/Combat/Attributes/Attribute.cs" id="6_t34i8"]
+
+[sub_resource type="Resource" id="Resource_1t6a0"]
+resource_local_to_scene = true
+script = ExtResource("5_1t6a0")
+metadata/_custom_type_script = "uid://dhm7pgoyfb35i"
+
+[sub_resource type="Resource" id="Resource_t34i8"]
+resource_local_to_scene = true
+script = ExtResource("6_t34i8")
+MaxValue = 5
 
 [node name="World" unique_id=1342078205 instance=ExtResource("1_62yl1")]
 
@@ -23,3 +35,10 @@ position = Vector2(1248, 800)
 
 [node name="WorldEnemy" parent="Enemies" parent_id_path=PackedInt32Array(784199405) index="0" unique_id=434891005 instance=ExtResource("4_p74li")]
 position = Vector2(1088, 704)
+
+[node name="CombatController" parent="Enemies/WorldEnemy/Party/CombatEnemy" parent_id_path=PackedInt32Array(434891005, 1594809982) index="3" unique_id=849664991]
+Decision = SubResource("Resource_1t6a0")
+Health = SubResource("Resource_t34i8")
+
+[editable path="Enemies/WorldEnemy"]
+[editable path="Enemies/WorldEnemy/Party/CombatEnemy"]

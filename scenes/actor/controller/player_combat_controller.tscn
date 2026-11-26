@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://cp3l3q4tklvp8"]
 
 [ext_resource type="Script" uid="uid://d22fv6ssycmii" path="res://src/Actor/Controllers/PlayerCombatController.cs" id="1_533dl"]
+[ext_resource type="Script" path="csharp://src/Actor/Decisions/FirstDecision.cs:MonsterCounty.Actor.Decisions.FirstDecision`5[MonsterCounty.Actor.Controllers.ActionController`4[MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Target],MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Target].cs" id="2_31s5b"]
+[ext_resource type="Script" uid="uid://dbajdofql4vaa" path="res://src/Combat/Attributes/Attribute.cs" id="3_ixsrj"]
+[ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="4_tlm6d"]
+[ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="5_qk4d4"]
+
+[sub_resource type="Resource" id="Resource_7vjkj"]
+script = ExtResource("2_31s5b")
+
+[sub_resource type="Resource" id="Resource_wqftn"]
+resource_local_to_scene = true
+script = ExtResource("3_ixsrj")
+Name = "Health"
+metadata/_custom_type_script = "uid://dbajdofql4vaa"
+
+[sub_resource type="Resource" id="Resource_6brwv"]
+script = ExtResource("4_tlm6d")
+
+[sub_resource type="Resource" id="Resource_y6moj"]
+script = ExtResource("5_qk4d4")
+Dice = SubResource("Resource_6brwv")
 
 [node name="CombatController" type="Node" unique_id=380955144]
 script = ExtResource("1_533dl")
+Decision = SubResource("Resource_7vjkj")
+Health = SubResource("Resource_wqftn")
+Weapon = SubResource("Resource_y6moj")

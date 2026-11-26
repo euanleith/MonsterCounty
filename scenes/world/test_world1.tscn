@@ -4,19 +4,32 @@
 [ext_resource type="PackedScene" uid="uid://crlb6673y01ua" path="res://scenes/world/portal.tscn" id="3_etfkh"]
 [ext_resource type="PackedScene" uid="uid://8wgc112a71tx" path="res://scenes/world/spawn.tscn" id="4_6ujm0"]
 [ext_resource type="PackedScene" uid="uid://cl11hwb2dv6b2" path="res://scenes/actor/world/path_world_npc.tscn" id="6_fpffk"]
+[ext_resource type="Script" uid="uid://dbajdofql4vaa" path="res://src/Combat/Attributes/Attribute.cs" id="7_fpffk"]
 [ext_resource type="Script" uid="uid://dhm7pgoyfb35i" path="res://src/Actor/Decisions/Combat/RandomCombatDecision.cs" id="7_jmtjs"]
 [ext_resource type="PackedScene" uid="uid://ddn1j18ymh155" path="res://scenes/actor/world/world_enemy.tscn" id="7_rgkux"]
 [ext_resource type="PackedScene" uid="uid://draqkjhp70lmy" path="res://scenes/combat/combat_enemy.tscn" id="8_8cb7k"]
-
-[sub_resource type="Resource" id="Resource_jmtjs"]
-resource_local_to_scene = true
-script = ExtResource("7_jmtjs")
-metadata/_custom_type_script = "uid://dhm7pgoyfb35i"
 
 [sub_resource type="Resource" id="Resource_fpffk"]
 resource_local_to_scene = true
 script = ExtResource("7_jmtjs")
 metadata/_custom_type_script = "uid://dhm7pgoyfb35i"
+
+[sub_resource type="Resource" id="Resource_etfkh"]
+resource_local_to_scene = true
+script = ExtResource("7_fpffk")
+MaxValue = 5
+metadata/_custom_type_script = "uid://dbajdofql4vaa"
+
+[sub_resource type="Resource" id="Resource_6ujm0"]
+resource_local_to_scene = true
+script = ExtResource("7_jmtjs")
+metadata/_custom_type_script = "uid://dhm7pgoyfb35i"
+
+[sub_resource type="Resource" id="Resource_g3d1d"]
+resource_local_to_scene = true
+script = ExtResource("7_fpffk")
+MaxValue = 5
+metadata/_custom_type_script = "uid://dbajdofql4vaa"
 
 [node name="World2" unique_id=1342078205 instance=ExtResource("1_o4vn4")]
 
@@ -42,14 +55,15 @@ rotation = 0.033695105
 position = Vector2(-76, 216)
 
 [node name="CombatController" parent="Enemies/WorldEnemy/Party/CombatEnemy" parent_id_path=PackedInt32Array(434891005, 1594809982) index="3" unique_id=849664991]
-Decision = SubResource("Resource_jmtjs")
+Decision = SubResource("Resource_fpffk")
+Health = SubResource("Resource_etfkh")
 
 [node name="CombatEnemy2" parent="Enemies/WorldEnemy/Party" parent_id_path=PackedInt32Array(434891005, 1315856782) index="1" unique_id=1594809982 instance=ExtResource("8_8cb7k")]
 visible = false
 
 [node name="CombatController" parent="Enemies/WorldEnemy/Party/CombatEnemy2" index="3" unique_id=849664991]
-Decision = SubResource("Resource_fpffk")
-MaxHealth = 5
+Decision = SubResource("Resource_6ujm0")
+Health = SubResource("Resource_g3d1d")
 CombatPosition = 2
 
 [editable path="NPCs/PathNPC"]

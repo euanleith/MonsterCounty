@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://c27yxshakakvk"]
+
+[ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="1_uquds"]
+[ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="2_p4y04"]
+[ext_resource type="Script" uid="uid://dgycodfykfhls" path="res://src/Combat/Effects/StatusEffect.cs" id="3_rtkha"]
+
+[sub_resource type="Resource" id="Resource_nwu8w"]
+script = ExtResource("2_p4y04")
+NDice = 3
+NSides = 1
+metadata/_custom_type_script = "uid://du0reolka4366"
+
+[sub_resource type="Resource" id="Resource_v2cy8"]
+script = ExtResource("2_p4y04")
+NDice = 1000
+NSides = 1
+metadata/_custom_type_script = "uid://du0reolka4366"
+
+[sub_resource type="Resource" id="Resource_vwvso"]
+script = ExtResource("3_rtkha")
+_toHit = SubResource("Resource_v2cy8")
+_strength = SubResource("Resource_nwu8w")
+_operation = 0
+metadata/_custom_type_script = "uid://dgycodfykfhls"
+
+[resource]
+script = ExtResource("1_uquds")
+Name = "Healing"
+Effects = [SubResource("Resource_vwvso")]
+metadata/_custom_type_script = "uid://cvp0eorw0j2fj"

@@ -58,17 +58,24 @@ namespace MonsterCounty.Combat.UI
 
 		public void OnActionButtonPressed(CombatAction action)
 		{
-			_context.SelectedAction = action;
-			_context.PossibleTargets = action.Targets.GetPossibleTargets(
-				_context.EnemyParty.ToList(), 
-				_context.PlayerParty.ToList());
-			if (_context.PossibleTargets.Count > 0) ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
-			else OnTargetSelected();
+			if (action.GetType() == typeof(TargetAction))
+			{
+				_context.SelectedAction = (TargetAction)action;
+				_context.PossibleTargets = ((TargetAction)action).Targets.GetPossibleTargets(
+					_context.EnemyParty.ToList(),
+					_context.PlayerParty.ToList());
+				if (_context.PossibleTargets.Count > 0)
+				{
+					ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
+					return;
+				}
+			}
+			OnTargetSelected(action);
 		}
 
-		public void OnTargetSelected()
+		public void OnTargetSelected(CombatAction selectedAction)
 		{
-			Combat.Instance.ResolveTurn(_context.CurrentPlayer, _context.SelectedAction, _context.SelectedTarget);
+			Combat.Instance.ResolveTurn(_context.CurrentPlayer, selectedAction, _context.SelectedTarget);
 		}
 
 		private void BindHealthBar(HealthBar bar, CombatActor actor)

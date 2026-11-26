@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using MonsterCounty.Actor.Actions.Combat;
+using MonsterCounty.Actor.Controllers;
 using MonsterCounty.UI;
 
 namespace MonsterCounty.Combat.UI
@@ -35,7 +36,11 @@ namespace MonsterCounty.Combat.UI
 
 		private void RebindActionButton(Button button, int index)
 		{
-			button.Text = _context.CurrentPlayer.CombatController.Actions[index].Name;
+			CombatController combatController = _context.CurrentPlayer.CombatController;
+			CombatAction action = combatController.Actions[index];
+			button.Text = action.GetType() == typeof(TargetAction) ? 
+				combatController.Weapon.Name : 
+				action.Name;
 		}
 		
 		private void OnPositionButtonPressed()

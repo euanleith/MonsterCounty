@@ -1,6 +1,7 @@
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
+using MonsterCounty.Combat.Attributes;
 
 namespace MonsterCounty.Combat.UI
 {
@@ -8,7 +9,9 @@ namespace MonsterCounty.Combat.UI
 	{
 		[Export] private Label _name;
 		[Export] private ProgressBar _bar;
-		[Export] private Label _health;
+		[Export] private Label _healthLabel;
+
+		private Attribute _health;
 
 		public void Bind(CombatActor actor)
 		{
@@ -18,16 +21,25 @@ namespace MonsterCounty.Combat.UI
 				Visible = false;
 				return;
 			}
+			if (_health != null) _health.Changed -= OnHealthChanged;
+			_health = combatController.Health;
 			_name.Text = actor.Name;
-			_bar.MaxValue = combatController.MaxHealth;
-			OnHealthChanged(combatController.CurrentHealth);
-			combatController.CurrentHealthChanged += OnHealthChanged;
+			_bar.MaxValue = _health.MaxValue;
+			OnHealthChanged(_health.CurrentValue);
+			_health.Changed += OnHealthChanged;
 		}
 
-		private void OnHealthChanged(int hp)
+		private void OnHealthChanged(int value)
 		{
-			_bar.Value = hp;
-			_health.Text = hp.ToString();
+			_bar.Value = value;
+			_healthLabel.Text = value.ToString();
+		}
+		
+		public override void _ExitTree()
+		{
+			if (_health == null) return;
+			_health.Changed -= OnHealthChanged;
+			_health = null;
 		}
 	}
 }

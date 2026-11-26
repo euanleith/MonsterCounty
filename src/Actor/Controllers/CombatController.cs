@@ -8,6 +8,8 @@ using MonsterCounty.Actor.Decisions;
 using MonsterCounty.Actor.Decisions.Combat;
 using MonsterCounty.Actor.World;
 using MonsterCounty.Combat;
+using MonsterCounty.Combat.Attributes;
+using MonsterCounty.Combat.Effects;
 using MonsterCounty.State;
 using MonsterCounty.Utilities;
 using static MonsterCounty.Utilities.SceneUtilities;
@@ -29,7 +31,7 @@ namespace MonsterCounty.Actor.Controllers
 			CombatActor, 
 			CombatAction, 
 			Target>();
-		[Export] public int MaxHealth;
+		[Export] public Attribute Health = new();
 		[Export] public CombatPosition CombatPosition;
 		[Export] public Weapon Weapon = new();
 		
@@ -37,13 +39,8 @@ namespace MonsterCounty.Actor.Controllers
 
 		public Party Party;
 		public Party Opponents;
-		private int _currentHealth;
-		public int CurrentHealth
-		{
-			get => _currentHealth;
-			set { EmitSignal(nameof(CurrentHealthChanged), value); _currentHealth = value; }
-		}
-		public bool IsAlive => CurrentHealth > 0;
+		public System.Collections.Generic.Dictionary<AttributeType, Attribute> Attributes { get; private set; }
+		public bool IsAlive => Health.CurrentValue > 0;
 		public bool HasChangedPosition;
 		public bool IsDefending { get; set; }
 		public CombatController Focus;
@@ -51,8 +48,18 @@ namespace MonsterCounty.Actor.Controllers
 		public override void Load(Actor actor)
 		{
 			base.Load(actor);
-			CurrentHealth = MaxHealth;
+			LoadAttributes();
 			MonsterCounty.Combat.Combat.ActorDying += OnActorDie;
+		}
+
+		private void LoadAttributes()
+		{
+			Attributes = [];
+			Attributes.Add(AttributeType.Health, Health);
+			foreach (var attribute in Attributes)
+			{
+				attribute.Value.Reset();
+			}
 		}
 
 		public override void _ExitTree()
@@ -62,8 +69,8 @@ namespace MonsterCounty.Actor.Controllers
 		
 		public void LoadGameState(CombatActorState state)
 		{
-			MaxHealth = state.MaxHealth;
-			CurrentHealth = state.CurrentHealth;
+			Attributes = state.Attributes;
+			Health = state.Attributes[AttributeType.Health];
 			Actions = [];
 			foreach (var path in state.ActionResourcePaths)
 			{
@@ -133,6 +140,19 @@ namespace MonsterCounty.Actor.Controllers
 			{
 				GD.Print($"{Actor.Name} no longer holding the line");
 				Party.HoldingTheLine = null;
+			}
+		}
+
+		public Attribute Get(AttributeType attributeType)
+		{
+			return Attributes[attributeType];
+		}
+
+		public void ApplyEffects(CombatController target)
+		{
+			foreach (Effect effect in Weapon.Effects)
+			{
+				effect.Apply(this, target);
 			}
 		}
 	}

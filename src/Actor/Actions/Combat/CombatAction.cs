@@ -9,7 +9,6 @@ namespace MonsterCounty.Actor.Actions.Combat
 	public abstract partial class CombatAction : ControllerAction<CombatActor, CombatActor, Target>
 	{
 		[Export] public string Name;
-		[Export] public Targets Targets = new();
 		
 		protected CombatController Self;
 
@@ -21,9 +20,9 @@ namespace MonsterCounty.Actor.Actions.Combat
 		
 		public override CombatActor Do(Target target)
 		{
-			if (Self.CurrentHealth <= 0) return Actor;
+			if (!Self.IsAlive) return Actor;
 			if (target == null) return null;
-			if (target.CombatActor.CombatController.CurrentHealth <= 0) return target.CombatActor;
+			if (!target.CombatActor.CombatController.IsAlive) return target.CombatActor;
 			return null;
 		}
 	}
