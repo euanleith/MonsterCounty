@@ -5,35 +5,35 @@ using MonsterCounty.Utilities;
 
 namespace MonsterCounty.Combat.Effects
 {
-    [GlobalClass]
-    public partial class StatusEffect : Effect
-    {
-        [Export] private AttributeType _attribute;
-        [Export] private Dice _toHit;
-        [Export] private Dice _strength;
-        [Export] private Operation _operation =  Operation.Subtract;
-        
-        public override void Apply(CombatController self, CombatController target)
-        {
-            if (_attribute != AttributeType.Health || RollToHit(target))
-            {
-                target.Get(_attribute).Apply(RollStrength(), _operation);
-            }
-        }
-        
-        private bool RollToHit(CombatController target)
-        {
-            int toHit = _toHit.Roll();
-            int toDefend = target.RollToDefend();
-            GD.Print($"{toHit} to hit, {toDefend} to defend");
-            return toHit >= toDefend;
-        }
+	[GlobalClass]
+	public partial class StatusEffect : Effect
+	{
+		[Export] private AttributeType _attribute;
+		[Export] private Die _toHit;
+		[Export] private Die _strength;
+		[Export] private Operation _operation =  Operation.Subtract;
+		
+		private Dice _hitDice;
+		private Dice _strengthDice;
 
-        private int RollStrength()
-        {
-            int strength = _strength.Roll();
-            GD.Print($"{strength} strength");
-            return strength;
-        }
-    }
+		private Dice HitDice => _hitDice ??= new Dice(_toHit); 
+		private Dice StrengthDice => _strengthDice ??= new Dice(_strength);
+		
+		public override void Apply(CombatController target)
+		{
+			if (_attribute != AttributeType.Health || RollToHit(target))
+			{
+				GD.Print($"{_attribute} {_operation} {StrengthDice}");
+				target.Get(_attribute).Apply(_strengthDice, _operation);
+			}
+		}
+		
+		private bool RollToHit(CombatController target)
+		{
+			int toHit = HitDice.Roll();
+			int toDefend = target.RollToDefend();
+			GD.Print($"{toHit} to hit, {toDefend} to defend");
+			return toHit >= toDefend;
+		}
+	}
 }

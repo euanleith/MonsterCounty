@@ -11,7 +11,7 @@ namespace MonsterCounty.Combat.UI
 		[Export] private ProgressBar _bar;
 		[Export] private Label _healthLabel;
 
-		private Attribute _health;
+		private IntAttribute _health;
 
 		public void Bind(CombatActor actor)
 		{
@@ -24,7 +24,7 @@ namespace MonsterCounty.Combat.UI
 			if (_health != null) _health.Changed -= OnHealthChanged;
 			_health = combatController.Health;
 			_name.Text = actor.Name;
-			_bar.MaxValue = _health.MaxValue;
+			_bar.MaxValue = _health.BaseValue;
 			OnHealthChanged(_health.CurrentValue);
 			_health.Changed += OnHealthChanged;
 		}

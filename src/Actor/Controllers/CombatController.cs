@@ -9,7 +9,6 @@ using MonsterCounty.Actor.Decisions.Combat;
 using MonsterCounty.Actor.World;
 using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
-using MonsterCounty.Combat.Effects;
 using MonsterCounty.State;
 using MonsterCounty.Utilities;
 using static MonsterCounty.Utilities.SceneUtilities;
@@ -31,7 +30,8 @@ namespace MonsterCounty.Actor.Controllers
 			CombatActor, 
 			CombatAction, 
 			Target>();
-		[Export] public Attribute Health = new();
+		[Export] public IntAttribute Health = new();
+		[Export] public DiceAttribute Evasion = new();
 		[Export] public CombatPosition CombatPosition;
 		[Export] public Weapon Weapon = new();
 		
@@ -56,6 +56,7 @@ namespace MonsterCounty.Actor.Controllers
 		{
 			Attributes = [];
 			Attributes.Add(AttributeType.Health, Health);
+			Attributes.Add(AttributeType.Evasion, Evasion);
 			foreach (var attribute in Attributes)
 			{
 				attribute.Value.Reset();
@@ -70,7 +71,8 @@ namespace MonsterCounty.Actor.Controllers
 		public void LoadGameState(CombatActorState state)
 		{
 			Attributes = state.Attributes;
-			Health = state.Attributes[AttributeType.Health];
+			Health = (IntAttribute) state.Attributes[AttributeType.Health];
+			Evasion = (DiceAttribute) state.Attributes[AttributeType.Evasion];
 			Actions = [];
 			foreach (var path in state.ActionResourcePaths)
 			{
@@ -118,10 +120,14 @@ namespace MonsterCounty.Actor.Controllers
 
 		public int RollToDefend()
 		{
-			int nDice = 1;
-			if (IsDefending) nDice++;
+			// todo IsDefending should be replaced with a StatusEffect to add Die(1, 6) to Evasion
+			//		current value should be reset on the next turn, not here. but that will be fixed by switching to StatusEffect
+			Die toDefend = new(1, 6);
+			if (IsDefending) Evasion.CurrentValue += toDefend;
+			int result = Evasion.CurrentValue.Roll();
+			if (IsDefending) Evasion.CurrentValue -= toDefend;
 			IsDefending = false;
-			return Dice.Roll(nDice, 8);
+			return result;
 		}
 
 		private void OnActorDie(CombatActor actor)
@@ -150,10 +156,7 @@ namespace MonsterCounty.Actor.Controllers
 
 		public void ApplyEffects(CombatController target)
 		{
-			foreach (Effect effect in Weapon.Effects)
-			{
-				effect.Apply(this, target);
-			}
+			Weapon.ApplyEffects(target);
 		}
 	}
 }

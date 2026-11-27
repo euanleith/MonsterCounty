@@ -41,15 +41,15 @@ namespace MonsterCounty.Combat.UI
 		private bool TargetAllies(InputEvent inputEvent, Party selectedParty)
 		{
 			return inputEvent.IsActionPressed(Direction.UI_DOWN) &&
-			       _context.SelectedAction.Targets.Allies &&
-			       selectedParty == _context.EnemyParty;
+				   _context.SelectedAction.Targets.Allies &&
+				   selectedParty == _context.EnemyParty;
 		}
 		
 		private bool TargetEnemies(InputEvent inputEvent, Party selectedParty)
 		{
 			return inputEvent.IsActionPressed(Direction.UI_UP) &&
-			       _context.SelectedAction.Targets.Enemies &&
-			       selectedParty == _context.PlayerParty;
+				   _context.SelectedAction.Targets.Enemies &&
+				   selectedParty == _context.PlayerParty;
 		}
 		
 		public override void _UnhandledInput(InputEvent inputEvent) => _inputEvent?.Invoke(inputEvent);

@@ -1,25 +1,24 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://c4742mhftx776"]
 
-[ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="1_0cjin"]
+[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_so4hp"]
 [ext_resource type="Script" uid="uid://dgycodfykfhls" path="res://src/Combat/Effects/StatusEffect.cs" id="2_se0sf"]
 [ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="2_so4hp"]
 
-[sub_resource type="Resource" id="Resource_so4hp"]
-script = ExtResource("1_0cjin")
-NDice = 1
-NSides = 6
-metadata/_custom_type_script = "uid://du0reolka4366"
-
 [sub_resource type="Resource" id="Resource_se0sf"]
-script = ExtResource("1_0cjin")
+script = ExtResource("1_so4hp")
+NSides = 6
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_yi72l"]
+script = ExtResource("1_so4hp")
 NDice = 2
 NSides = 6
-metadata/_custom_type_script = "uid://du0reolka4366"
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
 
 [sub_resource type="Resource" id="Resource_n145a"]
 script = ExtResource("2_se0sf")
-_toHit = SubResource("Resource_se0sf")
-_strength = SubResource("Resource_so4hp")
+_toHit = SubResource("Resource_yi72l")
+_strength = SubResource("Resource_se0sf")
 metadata/_custom_type_script = "uid://dgycodfykfhls"
 
 [resource]

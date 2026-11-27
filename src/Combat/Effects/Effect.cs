@@ -6,6 +6,6 @@ namespace MonsterCounty.Combat.Effects
     [GlobalClass]
     public abstract partial class Effect : Resource
     {
-        public abstract void Apply(CombatController self, CombatController target);
+        public abstract void Apply(CombatController target);
     }
 }

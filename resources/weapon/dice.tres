@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bk7im3i5f2og3"]
+
+[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_qddu1"]
+[ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="1_xgnyi"]
+[ext_resource type="Script" uid="uid://dgycodfykfhls" path="res://src/Combat/Effects/StatusEffect.cs" id="2_qddu1"]
+
+[sub_resource type="Resource" id="Resource_u3608"]
+script = ExtResource("1_qddu1")
+NSides = 2
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_qddu1"]
+script = ExtResource("1_qddu1")
+NDice = 1000
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_paflf"]
+script = ExtResource("2_qddu1")
+_attribute = 1
+_toHit = SubResource("Resource_qddu1")
+_strength = SubResource("Resource_u3608")
+_operation = 0
+metadata/_custom_type_script = "uid://dgycodfykfhls"
+
+[resource]
+script = ExtResource("1_xgnyi")
+Name = "Evasion"
+Effects = [SubResource("Resource_paflf")]
+metadata/_custom_type_script = "uid://cvp0eorw0j2fj"

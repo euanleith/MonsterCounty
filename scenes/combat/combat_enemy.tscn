@@ -5,9 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://bdte8eqfs0y4v" path="res://scenes/actor/controller/combat_visual_controller.tscn" id="3_eq8mf"]
 [ext_resource type="PackedScene" uid="uid://bqfyaxctsqjgh" path="res://scenes/actor/controller/enemy_combat_controller.tscn" id="4_eq8mf"]
 [ext_resource type="Script" uid="uid://ouleaeidiyve" path="res://src/Actor/Actions/Combat/CombatAction.cs" id="5_0n4jt"]
-[ext_resource type="Resource" uid="uid://b1qnlot03ansh" path="res://resources/action/attack_action.tres" id="5_boyqr"]
+[ext_resource type="Resource" uid="uid://b1qnlot03ansh" path="res://resources/action/target_action.tres" id="5_boyqr"]
 [ext_resource type="Resource" uid="uid://b538656uhwaok" path="res://resources/weapon/claws.tres" id="5_qp0mw"]
 [ext_resource type="Script" uid="uid://dhm7pgoyfb35i" path="res://src/Actor/Decisions/Combat/RandomCombatDecision.cs" id="7_v4q8q"]
+[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="8_5b8ko"]
+[ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="9_nathb"]
+[ext_resource type="Script" uid="uid://bjs75ajwcm5wp" path="res://src/Combat/Attributes/DiceAttribute.cs" id="10_n0u15"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ss3kh"]
 animations = [{
@@ -29,6 +32,17 @@ resource_local_to_scene = true
 script = ExtResource("7_v4q8q")
 metadata/_custom_type_script = "uid://dhm7pgoyfb35i"
 
+[sub_resource type="Resource" id="Resource_taqcy"]
+script = ExtResource("8_5b8ko")
+
+[sub_resource type="Resource" id="Resource_k35ph"]
+script = ExtResource("9_nathb")
+Array = Array[ExtResource("8_5b8ko")]([SubResource("Resource_taqcy")])
+
+[sub_resource type="Resource" id="Resource_ktcmi"]
+script = ExtResource("10_n0u15")
+BaseValue = SubResource("Resource_k35ph")
+
 [node name="CombatEnemy" type="CharacterBody2D" unique_id=1594809982]
 script = ExtResource("1_nho5u")
 
@@ -44,4 +58,5 @@ shape = SubResource("CapsuleShape2D_v4q8q")
 [node name="CombatController" parent="." unique_id=849664991 instance=ExtResource("4_eq8mf")]
 Actions = Array[ExtResource("5_0n4jt")]([ExtResource("5_boyqr")])
 Decision = SubResource("Resource_0n4jt")
+Evasion = SubResource("Resource_ktcmi")
 Weapon = ExtResource("5_qp0mw")
