@@ -1,27 +1,26 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://b538656uhwaok"]
 
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_yie8a"]
+[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Modifiers/NumericModifier.cs" id="2_fow6g"]
 [ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="2_lyenv"]
-[ext_resource type="Script" uid="uid://dgycodfykfhls" path="res://src/Combat/Effects/StatusEffect.cs" id="2_yie8a"]
 
-[sub_resource type="Resource" id="Resource_yie8a"]
+[sub_resource type="Resource" id="Resource_lyenv"]
 script = ExtResource("1_yie8a")
 NSides = 4
 metadata/_custom_type_script = "uid://bc8n0icklrh2r"
 
-[sub_resource type="Resource" id="Resource_lyenv"]
+[sub_resource type="Resource" id="Resource_yie8a"]
 script = ExtResource("1_yie8a")
 NDice = 2
-NSides = 6
 metadata/_custom_type_script = "uid://bc8n0icklrh2r"
 
 [sub_resource type="Resource" id="Resource_fow6g"]
-script = ExtResource("2_yie8a")
-_toHit = SubResource("Resource_lyenv")
-_strength = SubResource("Resource_yie8a")
-metadata/_custom_type_script = "uid://dgycodfykfhls"
+script = ExtResource("2_fow6g")
+_strength = SubResource("Resource_lyenv")
+_toHit = SubResource("Resource_yie8a")
+metadata/_custom_type_script = "uid://bclhcjj115f5c"
 
 [resource]
 script = ExtResource("2_lyenv")
 Name = "Claws"
-Effects = [SubResource("Resource_fow6g")]
+Modifiers = [SubResource("Resource_fow6g")]

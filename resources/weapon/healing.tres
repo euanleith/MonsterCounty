@@ -2,27 +2,26 @@
 
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_8oxbq"]
 [ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="1_uquds"]
-[ext_resource type="Script" uid="uid://dgycodfykfhls" path="res://src/Combat/Effects/StatusEffect.cs" id="3_rtkha"]
-
-[sub_resource type="Resource" id="Resource_ue2b8"]
-script = ExtResource("1_8oxbq")
-NDice = 3
-metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Modifiers/NumericModifier.cs" id="2_ue2b8"]
 
 [sub_resource type="Resource" id="Resource_8oxbq"]
+script = ExtResource("1_8oxbq")
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_ue2b8"]
 script = ExtResource("1_8oxbq")
 NDice = 1000
 metadata/_custom_type_script = "uid://bc8n0icklrh2r"
 
-[sub_resource type="Resource" id="Resource_vwvso"]
-script = ExtResource("3_rtkha")
-_toHit = SubResource("Resource_8oxbq")
-_strength = SubResource("Resource_ue2b8")
+[sub_resource type="Resource" id="Resource_p4y04"]
+script = ExtResource("2_ue2b8")
 _operation = 0
-metadata/_custom_type_script = "uid://dgycodfykfhls"
+_strength = SubResource("Resource_8oxbq")
+_toHit = SubResource("Resource_ue2b8")
+metadata/_custom_type_script = "uid://bclhcjj115f5c"
 
 [resource]
 script = ExtResource("1_uquds")
 Name = "Healing"
-Effects = [SubResource("Resource_vwvso")]
+Modifiers = [SubResource("Resource_p4y04")]
 metadata/_custom_type_script = "uid://cvp0eorw0j2fj"

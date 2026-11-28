@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
@@ -39,28 +40,16 @@ namespace MonsterCounty.Actor.Controllers
 
 		public Party Party;
 		public Party Opponents;
-		public System.Collections.Generic.Dictionary<AttributeType, Attribute> Attributes { get; private set; }
 		public bool IsAlive => Health.CurrentValue > 0;
 		public bool HasChangedPosition;
 		public bool IsDefending { get; set; }
-		public CombatController Focus;
+		public CombatControllerAttribute Focus = new();
+		public BooleanAttribute IsStunned = new(); // todo not yet implemented, just adding for testing generalisability
 
 		public override void Load(Actor actor)
 		{
 			base.Load(actor);
-			LoadAttributes();
 			MonsterCounty.Combat.Combat.ActorDying += OnActorDie;
-		}
-
-		private void LoadAttributes()
-		{
-			Attributes = [];
-			Attributes.Add(AttributeType.Health, Health);
-			Attributes.Add(AttributeType.Evasion, Evasion);
-			foreach (var attribute in Attributes)
-			{
-				attribute.Value.Reset();
-			}
 		}
 
 		public override void _ExitTree()
@@ -70,9 +59,6 @@ namespace MonsterCounty.Actor.Controllers
 		
 		public void LoadGameState(CombatActorState state)
 		{
-			Attributes = state.Attributes;
-			Health = (IntAttribute) state.Attributes[AttributeType.Health];
-			Evasion = (DiceAttribute) state.Attributes[AttributeType.Evasion];
 			Actions = [];
 			foreach (var path in state.ActionResourcePaths)
 			{
@@ -82,6 +68,10 @@ namespace MonsterCounty.Actor.Controllers
 			}
 			CombatPosition = state.CombatPosition;
 			Weapon = state.Weapon;
+			Health = state.Health;
+			Evasion = state.Evasion;
+			Focus = state.Focus;
+			IsStunned = state.IsStunned;
 			LoadActions();
 		}
 
@@ -137,7 +127,7 @@ namespace MonsterCounty.Actor.Controllers
 
 		private void LoseFocus(CombatActor actor)
 		{
-			if (Focus == actor.CombatController) Focus = null;
+			if (Focus.CurrentValue == actor.CombatController) Focus.CurrentValue = null;
 		}
 
 		private void StopHoldingTheLine(CombatActor actor)
@@ -148,15 +138,38 @@ namespace MonsterCounty.Actor.Controllers
 				Party.HoldingTheLine = null;
 			}
 		}
-
-		public Attribute Get(AttributeType attributeType)
+		
+		public INumericModifiable GetNumericAttribute(NumericAttributeType type)
 		{
-			return Attributes[attributeType];
+			return type switch
+			{
+				NumericAttributeType.Health => Health,
+				NumericAttributeType.Evasion => Evasion,
+				_ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+			};
 		}
 
-		public void ApplyEffects(CombatController target)
+		public IBooleanModifiable GetBooleanAttribute(BooleanAttributeType type)
 		{
-			Weapon.ApplyEffects(target);
+			return type switch
+			{
+				BooleanAttributeType.IsStunned => IsStunned,
+				_ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+			};
+		}
+
+		public ICombatControllerModifiable GetCombatControllerAttribute(CombatControllerAttributeType type)
+		{
+			return type switch
+			{
+				CombatControllerAttributeType.Focus => Focus,
+				_ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+			};
+		}
+
+		public void ActivateModifiers(CombatController target)
+		{
+			Weapon.ActivateModifiers(this, target);
 		}
 	}
 }

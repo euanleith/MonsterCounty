@@ -4,7 +4,7 @@ using MonsterCounty.Utilities;
 namespace MonsterCounty.Combat.Attributes
 {
 	[GlobalClass]
-	public partial class DiceAttribute : GenericAttribute<Dice>
+	public partial class DiceAttribute : NumericAttribute<Dice>
 	{
 		[Export] public override Dice BaseValue
 		{

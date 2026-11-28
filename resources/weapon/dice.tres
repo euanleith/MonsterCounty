@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_qddu1"]
 [ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="1_xgnyi"]
-[ext_resource type="Script" uid="uid://dgycodfykfhls" path="res://src/Combat/Effects/StatusEffect.cs" id="2_qddu1"]
+[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Modifiers/NumericModifier.cs" id="2_gw12x"]
 
 [sub_resource type="Resource" id="Resource_u3608"]
 script = ExtResource("1_qddu1")
-NSides = 2
 metadata/_custom_type_script = "uid://bc8n0icklrh2r"
 
 [sub_resource type="Resource" id="Resource_qddu1"]
@@ -14,16 +13,16 @@ script = ExtResource("1_qddu1")
 NDice = 1000
 metadata/_custom_type_script = "uid://bc8n0icklrh2r"
 
-[sub_resource type="Resource" id="Resource_paflf"]
-script = ExtResource("2_qddu1")
+[sub_resource type="Resource" id="Resource_gw12x"]
+script = ExtResource("2_gw12x")
 _attribute = 1
-_toHit = SubResource("Resource_qddu1")
-_strength = SubResource("Resource_u3608")
 _operation = 0
-metadata/_custom_type_script = "uid://dgycodfykfhls"
+_strength = SubResource("Resource_u3608")
+_toHit = SubResource("Resource_qddu1")
+metadata/_custom_type_script = "uid://bclhcjj115f5c"
 
 [resource]
 script = ExtResource("1_xgnyi")
 Name = "Evasion"
-Effects = [SubResource("Resource_paflf")]
+Modifiers = [SubResource("Resource_gw12x")]
 metadata/_custom_type_script = "uid://cvp0eorw0j2fj"

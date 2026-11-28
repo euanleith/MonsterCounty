@@ -13,14 +13,15 @@ namespace MonsterCounty.Actor.Actions.Combat
 		public override CombatActor Do(Target target)
 		{
 			CombatController targetController = target.CombatActor.CombatController;
-			if (Self.Focus != null)
+			if (Self.Focus.CurrentValue != null)
 			{
-				GD.Print($"{Actor.Name} focused on {Self.Focus.Actor.Name}");
-				targetController = Self.Focus;
+				GD.Print($"{Actor.Name} attempted to target {targetController.Actor.Name}," +
+						 $" but was focused on {Self.Focus.CurrentValue.Actor.Name}");
+				targetController = Self.Focus.CurrentValue;
 				target.CombatActor = targetController.Actor;
 			}
-			GD.Print($"{Actor.Name} targeting {targetController.Actor.Name}");
-			Actor.CombatController.ApplyEffects(targetController);
+			else GD.Print($"{Actor.Name} targeting {targetController.Actor.Name}");
+			Self.ActivateModifiers(targetController);
 			return base.Do(target);
 		}
 	}

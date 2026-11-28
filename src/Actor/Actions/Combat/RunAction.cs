@@ -2,6 +2,7 @@ using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
 using MonsterCounty.Combat;
+using MonsterCounty.Combat.Attributes;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
@@ -18,7 +19,7 @@ namespace MonsterCounty.Actor.Actions.Combat
                 if (combatController.IsAlive)
                 {
                     GD.Print("setting focus for " + opponent.Name);
-                    combatController.Focus = Self;
+                    combatController.Focus = new CombatControllerAttribute(); // todo normally 'Self' would be applied/loaded here
                 }
             }
             return base.Do(target);
