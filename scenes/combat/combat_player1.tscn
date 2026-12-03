@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="8_2qfdv"]
 [ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="8_dyu7g"]
 [ext_resource type="Script" uid="uid://bjs75ajwcm5wp" path="res://src/Combat/Attributes/DiceAttribute.cs" id="8_n1o6a"]
-[ext_resource type="Resource" uid="uid://bk7im3i5f2og3" path="res://resources/weapon/dice.tres" id="10_dyu7g"]
+[ext_resource type="Resource" uid="uid://c27yxshakakvk" path="res://resources/weapon/healing.tres" id="11_2qfdv"]
 
 [sub_resource type="Resource" id="Resource_n1o6a"]
 script = ExtResource("6_jsr2d")
@@ -38,4 +38,4 @@ Decision = SubResource("Resource_n1o6a")
 Health = SubResource("Resource_dyu7g")
 Evasion = SubResource("Resource_yr8cy")
 CombatPosition = 2
-Weapon = ExtResource("10_dyu7g")
+Weapon = ExtResource("11_2qfdv")

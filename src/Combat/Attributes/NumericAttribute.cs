@@ -6,7 +6,8 @@ namespace MonsterCounty.Combat.Attributes
 {
 	public interface INumericModifiable
 	{
-		void Apply(Dice strength, Operation operation);
+		object Apply(Dice strength, Operation operation); // todo using object... though it is strictly typed within NumericAttribute...
+		void Revert(object value, Operation operation);
 	}
 	
 	public abstract partial class NumericAttribute<T> : Attribute<T>, INumericModifiable
@@ -15,11 +16,26 @@ namespace MonsterCounty.Combat.Attributes
 			IAdditionOperators<T, T, T>,
 			ISubtractionOperators<T, T, T>
 	{
-		public void Apply(Dice strength, Operation operation)
+		protected virtual T Apply(Dice strength, Operation operation)
 		{
-			CurrentValue = ApplyOperation(operation, CurrentValue, Convert(strength));
+			T value = Convert(strength);
+			CurrentValue = ApplyOperation(operation, CurrentValue, value);
+			return value;
 		}
 		
 		protected abstract T Convert(Dice strength);
+
+		private void Revert(T value, Operation operation)
+		{
+			CurrentValue = ApplyOperation(
+				ReverseOperation(operation),
+				CurrentValue,
+				value
+			);
+		}
+		
+		object INumericModifiable.Apply(Dice strength, Operation operation) => Apply(strength, operation);
+		
+		void INumericModifiable.Revert(object value, Operation operation) => Revert((T)value, operation);
 	}
 }

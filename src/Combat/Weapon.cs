@@ -1,6 +1,5 @@
 using Godot;
-using MonsterCounty.Actor.Controllers;
-using MonsterCounty.Combat.Modifiers;
+using MonsterCounty.Combat.Effects;
 
 namespace MonsterCounty.Combat
 {
@@ -8,14 +7,6 @@ namespace MonsterCounty.Combat
 	public partial class Weapon : Resource
 	{
 		[Export] public string Name;
-		[Export] public Modifier[] Modifiers = [];
-
-		public void ActivateModifiers(CombatController self, CombatController target)
-		{
-			foreach (Modifier modifier in Modifiers)
-			{
-				modifier.Activate(self, target);
-			}
-		}
+		[Export] public Effect[] Effects = [];
 	}
 }

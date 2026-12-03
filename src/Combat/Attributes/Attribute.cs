@@ -25,6 +25,7 @@ namespace MonsterCounty.Combat.Attributes
 			set
 			{
 				_currentValue = value;
+				_initialised = true;
 				Changed?.Invoke(_currentValue);
 			}
 		}

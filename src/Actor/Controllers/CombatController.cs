@@ -10,6 +10,7 @@ using MonsterCounty.Actor.Decisions.Combat;
 using MonsterCounty.Actor.World;
 using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
+using MonsterCounty.Combat.Effects;
 using MonsterCounty.State;
 using MonsterCounty.Utilities;
 using static MonsterCounty.Utilities.SceneUtilities;
@@ -40,6 +41,7 @@ namespace MonsterCounty.Actor.Controllers
 
 		public Party Party;
 		public Party Opponents;
+		public EffectInstances EffectInstances { get; } = new();
 		public bool IsAlive => Health.CurrentValue > 0;
 		public bool HasChangedPosition;
 		public bool IsDefending { get; set; }
@@ -82,7 +84,9 @@ namespace MonsterCounty.Actor.Controllers
 
 		public virtual TurnResult StartTurn()
 		{
+			GD.Print("--------------------" + Actor.Name + "--------------------");
 			HasChangedPosition = false;
+			EffectInstances.Tick();
 			return new PassResult(); // shouldn't be returned
 		}
 		
@@ -139,6 +143,7 @@ namespace MonsterCounty.Actor.Controllers
 			}
 		}
 		
+		// todo i don't love that this relationship is defined here rather than by the types of Health, Evasion, etc.
 		public INumericModifiable GetNumericAttribute(NumericAttributeType type)
 		{
 			return type switch
@@ -165,11 +170,6 @@ namespace MonsterCounty.Actor.Controllers
 				CombatControllerAttributeType.Focus => Focus,
 				_ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
 			};
-		}
-
-		public void ActivateModifiers(CombatController target)
-		{
-			Weapon.ActivateModifiers(this, target);
 		}
 	}
 }

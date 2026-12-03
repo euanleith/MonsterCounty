@@ -3,6 +3,7 @@ namespace MonsterCounty.Combat.Attributes
     public interface IBooleanModifiable
     {
         void Apply();
+        void Clear();
     }
     
     public partial class BooleanAttribute : Attribute<bool>, IBooleanModifiable
@@ -10,6 +11,11 @@ namespace MonsterCounty.Combat.Attributes
         public void Apply()
         {
             CurrentValue = true;
+        }
+
+        public void Clear()
+        {
+            CurrentValue = false;
         }
     }
 }

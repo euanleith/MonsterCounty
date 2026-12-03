@@ -1,3 +1,4 @@
+using System;
 using System.Numerics;
 
 namespace MonsterCounty.Utilities
@@ -23,6 +24,16 @@ namespace MonsterCounty.Utilities
 			{
 				Operation.Subtract => x - y,
 				_ => x + y
+			};
+		}
+
+		public static Operation ReverseOperation(Operation operation)
+		{
+			return operation switch
+			{
+				Operation.Add => Operation.Subtract,
+				Operation.Subtract => Operation.Add,
+				_ => throw new ArgumentOutOfRangeException(nameof(operation), operation, "Unsupported operation")
 			};
 		}
 	}
