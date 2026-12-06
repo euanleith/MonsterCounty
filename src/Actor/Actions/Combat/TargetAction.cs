@@ -21,7 +21,7 @@ namespace MonsterCounty.Actor.Actions.Combat
 				target.CombatActor = targetController.Actor;
 			}
 			else GD.Print($"{Actor.Name} targeting {targetController.Actor.Name}");
-			Self.EffectInstances.Activate(Self, targetController);
+			Self.EffectInstances.Activate(Self.Weapon.Effects, Self, targetController);
 			return base.Do(target);
 		}
 	}

@@ -12,7 +12,6 @@ using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
 using MonsterCounty.Combat.Effects;
 using MonsterCounty.State;
-using MonsterCounty.Utilities;
 using static MonsterCounty.Utilities.SceneUtilities;
 
 namespace MonsterCounty.Actor.Controllers
@@ -44,7 +43,6 @@ namespace MonsterCounty.Actor.Controllers
 		public EffectInstances EffectInstances { get; } = new();
 		public bool IsAlive => Health.CurrentValue > 0;
 		public bool HasChangedPosition;
-		public bool IsDefending { get; set; }
 		public CombatControllerAttribute Focus = new();
 		public BooleanAttribute IsStunned = new(); // todo not yet implemented, just adding for testing generalisability
 
@@ -114,14 +112,7 @@ namespace MonsterCounty.Actor.Controllers
 
 		public int RollToDefend()
 		{
-			// todo IsDefending should be replaced with a StatusEffect to add Die(1, 6) to Evasion
-			//		current value should be reset on the next turn, not here. but that will be fixed by switching to StatusEffect
-			Die toDefend = new(1, 6);
-			if (IsDefending) Evasion.CurrentValue += toDefend;
-			int result = Evasion.CurrentValue.Roll();
-			if (IsDefending) Evasion.CurrentValue -= toDefend;
-			IsDefending = false;
-			return result;
+			return Evasion.CurrentValue.Roll();
 		}
 
 		private void OnActorDie(CombatActor actor)

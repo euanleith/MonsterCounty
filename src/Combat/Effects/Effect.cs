@@ -12,6 +12,20 @@ namespace MonsterCounty.Combat.Effects
         [Export] public int Duration = 1; // < 0 = indefinite
         [Export] public bool Persistent;
         
+        public Effect() { }
+
+        public Effect(
+            Die toHit, 
+            EffectApplicationTiming applicationTiming, 
+            int duration, 
+            bool persistent
+        ) {
+            _toHit = toHit;
+            ApplicationTiming = applicationTiming;
+            Duration = duration;
+            Persistent = persistent;
+        }
+        
         private Dice _hitDice;
         private Dice HitDice => _hitDice ??= new Dice(_toHit);
 

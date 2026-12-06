@@ -16,9 +16,9 @@ namespace MonsterCounty.Combat.Effects
             if (effectInstance.Effect.ApplicationTiming == EffectApplicationTiming.Immediate) effectInstance.Apply();
         }
         
-        public void Activate(CombatController source, CombatController target)
+        public void Activate(Effect[] effects, CombatController source, CombatController target)
         {
-            foreach (Effect effect in source.Weapon.Effects)
+            foreach (Effect effect in effects)
             {
                 if (!effect.RollToHit(target)) continue;
                 GD.Print("Attempting to add " + effect.GetAttribute() + " effect to " + target.Actor.Name);

@@ -13,6 +13,24 @@ namespace MonsterCounty.Combat.Effects
         [Export] private Operation _operation = Operation.Subtract;
         [Export] private Die _strength;
         [Export] public StackingPolicy StackingPolicy;
+        
+        public NumericEffect() { }
+        
+        public NumericEffect(
+            Die toHit, 
+            EffectApplicationTiming applicationTiming, 
+            int duration, 
+            bool persistent,
+            NumericAttributeType attribute, 
+            Operation operation, 
+            Die strength,
+            StackingPolicy stackingPolicy
+        ) : base(toHit, applicationTiming, duration, persistent) {
+            _attribute = attribute;
+            _operation = operation;
+            _strength = strength;
+            StackingPolicy = stackingPolicy;
+        }
 
         private Dice _strengthDice;
         private Dice StrengthDice => _strengthDice ??= new Dice(_strength);
