@@ -11,25 +11,26 @@ using MonsterCounty.Actor.World;
 using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
 using MonsterCounty.Combat.Effects;
+using MonsterCounty.Combat.Targeting;
 using MonsterCounty.State;
 
 namespace MonsterCounty.Actor.Controllers
 {
-	public abstract partial class CombatController : ActionController<CombatActor, CombatActor, CombatAction, Target>
+	public abstract partial class CombatController : ActionController<List<CombatActor>, CombatActor, CombatAction, Targets>
 	{
-		[Export] public override Array<CombatAction> Actions { get; protected set; } = [];
+		public override Array<CombatAction> Actions { get; protected set; } = [];
 		[Export] protected override Decision<
-			ActionController<CombatActor, CombatActor, CombatAction, Target>, 
-			CombatActor, 
+			ActionController<List<CombatActor>, CombatActor, CombatAction, Targets>, 
+			List<CombatActor>, 
 			CombatActor, 
 			CombatAction, 
-			Target
+			Targets
 		> Decision { get; set; } = new FirstDecision<
-			ActionController<CombatActor, CombatActor, CombatAction, Target>,
-			CombatActor, 
+			ActionController<List<CombatActor>, CombatActor, CombatAction, Targets>,
+			List<CombatActor>, 
 			CombatActor, 
 			CombatAction, 
-			Target>();
+			Targets>();
 		[Export] public IntAttribute Health = new();
 		[Export] public DiceAttribute Evasion = new();
 		[Export] public CombatPosition CombatPosition;
@@ -86,18 +87,18 @@ namespace MonsterCounty.Actor.Controllers
 			return new PassResult(); // shouldn't be returned
 		}
 		
-		public virtual TurnResult ResolveTurn(CombatActor source, CombatAction action, Target target) => null;
+		public virtual TurnResult ResolveTurn(CombatActor source, CombatAction action, Targets targets) => null;
 		
-		public CombatActor TakeTurn(CombatActor actor)
+		public List<CombatActor> TakeTurn(CombatActor actor)
 		{
-			Target target = null;
+			Targets targets = null;
 			var decision = Decision.Choose(this);
 			if (decision is CombatChoice combatDecision)
 			{
 				ChangePosition(combatDecision.CombatPosition);
-				target = combatDecision.Target;
+				targets = combatDecision.Targets;
 			}
-			return decision.Action.Do(actor, target);
+			return decision.Action.Do(actor, targets);
 		}
 		
 		public bool ChangePosition(CombatPosition position)

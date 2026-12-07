@@ -70,7 +70,8 @@ namespace MonsterCounty.Combat.UI
 		public void OnTargetActionPressed(TargetAction action)
 		{
 			_context.SelectedAction = action;
-			_context.PossibleTargets = action.Targets.GetPossibleTargets(
+			_context.PossibleTargets = action.TargetingPolicy.GetPossibleTargets(
+				_context.CurrentPlayer,
 				_context.EnemyParty.ToList(),
 				_context.PlayerParty.ToList());
 			if (_context.PossibleTargets.Count == 0)
@@ -88,7 +89,7 @@ namespace MonsterCounty.Combat.UI
 
 		public void OnActionSelected(CombatAction selectedAction)
 		{
-			Combat.Instance.ResolveTurn(_context.CurrentPlayer, selectedAction, _context.SelectedTarget);
+			Combat.Instance.ResolveTurn(_context.CurrentPlayer, selectedAction, _context.SelectedTargets);
 		}
 
 		public void OnCancelTargetPressed()

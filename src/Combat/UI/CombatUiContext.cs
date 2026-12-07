@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.Actor.Combat;
+using MonsterCounty.Combat.Targeting;
 
 namespace MonsterCounty.Combat.UI
 {
@@ -12,6 +13,6 @@ namespace MonsterCounty.Combat.UI
         public CombatPlayer CurrentPlayer;
         public TargetAction SelectedAction;
         public List<CombatActor> PossibleTargets;
-        public Target SelectedTarget;
+        public Targets SelectedTargets;
     }
 }

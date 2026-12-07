@@ -10,8 +10,10 @@ namespace MonsterCounty.Actor.Controllers
 		public override TurnResult StartTurn()
 		{
 			base.StartTurn();
-			CombatActor actorToDie = TakeTurn(Actor);
-			return actorToDie == null ? new PassResult() : new ActorToDieResult(actorToDie);
+			List<CombatActor> actorsToDie = TakeTurn(Actor);
+			return actorsToDie is null || actorsToDie.Count == 0 ? 
+				new PassResult() : 
+				new ActorsToDieResult(actorsToDie);
 		}
 	}
 }

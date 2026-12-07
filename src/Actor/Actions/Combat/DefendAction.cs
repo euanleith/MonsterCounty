@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
@@ -5,6 +6,7 @@ using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
 using MonsterCounty.Combat.ConflictPolicies;
 using MonsterCounty.Combat.Effects;
+using MonsterCounty.Combat.Targeting;
 using MonsterCounty.Utilities;
 
 namespace MonsterCounty.Actor.Actions.Combat
@@ -21,7 +23,7 @@ namespace MonsterCounty.Actor.Actions.Combat
             Name = _name;
         }
 
-        public override CombatActor Do(CombatActor source, Target target)
+        public override List<CombatActor> Do(CombatActor source, Targets targets)
         {
             GD.Print($"{source.Name} defending");
             NumericEffect evasionEffect = new(
@@ -35,7 +37,7 @@ namespace MonsterCounty.Actor.Actions.Combat
                 stackingPolicy: StackingPolicy.Stack);
             CombatController combatController = source.CombatController;
             combatController.EffectInstances.Activate([evasionEffect], combatController, combatController);
-            return base.Do(source, target);
+            return base.Do(source, targets);
         }
     }
 }

@@ -1,20 +1,25 @@
+using System.Collections.Generic;
 using Godot;
 using MonsterCounty.Actor.Combat;
-using MonsterCounty.Combat;
+using MonsterCounty.Combat.Targeting;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
 	[GlobalClass]
-	public abstract partial class CombatAction : ControllerAction<CombatActor, CombatActor, Target>
+	public abstract partial class CombatAction : ControllerAction<List<CombatActor>, CombatActor, Targets>
 	{
 		[Export] public string Name;
 		
-		public override CombatActor Do(CombatActor source, Target target)
+		public override List<CombatActor> Do(CombatActor source, Targets targets)
 		{
-			if (!source.CombatController.IsAlive) return source;
-			if (target == null) return null;
-			if (!target.CombatActor.CombatController.IsAlive) return target.CombatActor;
-			return null;
+			if (!source.CombatController.IsAlive) return [source];
+			if (targets == null) return null;
+			List<CombatActor> dead = [];
+			foreach (CombatActor targetActor in targets.CombatActors)
+			{
+				if (!targetActor.CombatController.IsAlive) dead.Add(targetActor);
+			}
+			return dead;
 		}
 	}
 }

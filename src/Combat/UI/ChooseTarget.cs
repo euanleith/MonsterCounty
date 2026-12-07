@@ -1,6 +1,7 @@
-using System;
+using System.Collections.Generic;
 using Godot;
 using MonsterCounty.Actor.Combat;
+using MonsterCounty.Combat.Targeting;
 using MonsterCounty.Model;
 
 namespace MonsterCounty.Combat.UI
@@ -8,59 +9,67 @@ namespace MonsterCounty.Combat.UI
 	public partial class ChooseTarget : Control, CombatUiPhase
 	{
 		[Export] private Button _button;
-		[Export] private Arrow _arrow;
-
+		[Export] private PackedScene _arrowScene;
+		
+		private readonly Arrows _arrows = new();
 		private CombatUiContext _context;
-		private Action<InputEvent> _inputEvent;
 		
 		public void Load(CombatUiContext context)
 		{
 			_context = context;
 			
-			_button.Pressed += () => _context.Ui.OnActionSelected(_context.SelectedAction);
+			_button.Pressed += () =>
+			{
+				_arrows.Clear();
+				_context.Ui.OnActionSelected(_context.SelectedAction);
+			};
 			_button.GrabFocus();
 			
-			int index = _arrow.LoadAndBind(_context.PossibleTargets);
-			if (index != -1) _context.SelectedTarget = new Target { CombatActor = _arrow.Get(index) };
-			_inputEvent = TargetSelectionInput;
+			List<CombatActor> selectedTargets = _arrows.LoadAndBind(_arrowScene, _context.PossibleTargets, _context.SelectedAction.TargetingPolicy);
+			if (selectedTargets is not null) _context.SelectedTargets = new Targets { CombatActors = selectedTargets };
 		}
 
 		private void TargetSelectionInput(InputEvent inputEvent)
 		{
-			Party selectedParty = _context.SelectedTarget.CombatActor is CombatPlayer
-				? _context.PlayerParty
-				: _context.EnemyParty;
-			int index = _arrow.SelectedIndex;
-			if (TargetEnemies(inputEvent, selectedParty)) index = _arrow.Reset(_context.EnemyParty);
-			if (TargetAllies(inputEvent, selectedParty)) index = _arrow.Reset(_context.PlayerParty);
-			if (inputEvent.IsActionPressed(Direction.UI_LEFT)) index = _arrow.Prev(selectedParty);
-			if (inputEvent.IsActionPressed(Direction.UI_RIGHT)) index = _arrow.Next(selectedParty);
-			_context.SelectedTarget = new Target { CombatActor = _arrow.Get(index) };
+			List<CombatActor> selectedActors = _arrows.SelectedActors;
+			Party selectedParty = selectedActors[0].CombatController.Party; 
+			if (ShouldTargetEnemies(inputEvent, selectedParty)) selectedActors = _arrows.SwitchParty(_context.EnemyParty);
+			else if (ShouldTargetAllies(inputEvent, selectedParty)) selectedActors = _arrows.SwitchParty(_context.PlayerParty);
+			else if (inputEvent.IsActionPressed(Direction.UI_LEFT)) selectedActors = _arrows.Prev();
+			else if (inputEvent.IsActionPressed(Direction.UI_RIGHT)) selectedActors = _arrows.Next();
+			_context.SelectedTargets = new Targets { CombatActors = selectedActors };
 		}
 
-		private bool TargetAllies(InputEvent inputEvent, Party selectedParty)
+		private bool ShouldTargetAllies(InputEvent inputEvent, Party selectedParty)
 		{
-			return inputEvent.IsActionPressed(Direction.UI_DOWN) &&
-				   _context.SelectedAction.Targets.Allies &&
+			return inputEvent.IsActionPressed(Direction.UI_DOWN) && 
+				   (_context.SelectedAction.TargetingPolicy.Groups.HasFlag(TargetGroups.Allies) || 
+					_context.SelectedAction.TargetingPolicy.Groups.HasFlag(TargetGroups.Self)) &&
 				   selectedParty == _context.EnemyParty;
 		}
 		
-		private bool TargetEnemies(InputEvent inputEvent, Party selectedParty)
+		private bool ShouldTargetEnemies(InputEvent inputEvent, Party selectedParty)
 		{
 			return inputEvent.IsActionPressed(Direction.UI_UP) &&
-				   _context.SelectedAction.Targets.Enemies &&
+				   _context.SelectedAction.TargetingPolicy.Groups.HasFlag(TargetGroups.Opponents) &&
 				   selectedParty == _context.PlayerParty;
 		}
 		
-		public override void _UnhandledKeyInput(InputEvent @event)
+		public override void _Input(InputEvent inputEvent)
 		{
-			if (@event.IsActionPressed("ui_cancel"))
+			if (inputEvent.IsActionPressed("ui_cancel"))
 			{
+				_arrows.Clear();
 				_context.Ui.OnCancelTargetPressed();
 				GetViewport().SetInputAsHandled();
 			}
+			else if (inputEvent.IsActionPressed(Direction.UI_LEFT) ||
+					 inputEvent.IsActionPressed(Direction.UI_RIGHT) ||
+					 inputEvent.IsActionPressed(Direction.UI_UP) ||
+					 inputEvent.IsActionPressed(Direction.UI_DOWN))
+			{
+				TargetSelectionInput(inputEvent);
+			}
 		}
-		
-		public override void _UnhandledInput(InputEvent inputEvent) => _inputEvent?.Invoke(inputEvent);
 	}
 }

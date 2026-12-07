@@ -1,14 +1,12 @@
 [gd_resource type="Resource" script_class="TargetAction" format=3 uid="uid://dtrj175scbi3b"]
 
-[ext_resource type="Script" uid="uid://1sun7e6hyoj6" path="res://src/Combat/Targets.cs" id="1_pew1o"]
+[ext_resource type="Script" uid="uid://1sun7e6hyoj6" path="res://src/Combat/Targeting/TargetingPolicy.cs" id="1_pew1o"]
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="2_iybrs"]
 [ext_resource type="Script" uid="uid://cc3gln338svl5" path="res://src/Combat/Effects/CombatControllerEffect.cs" id="3_msyug"]
 [ext_resource type="Script" uid="uid://bjk1jh8u76jmt" path="res://src/Actor/Actions/Combat/TargetAction.cs" id="4_gih4i"]
 
 [sub_resource type="Resource" id="Resource_pew1o"]
 script = ExtResource("1_pew1o")
-Enemies = true
-Allies = true
 metadata/_custom_type_script = "uid://1sun7e6hyoj6"
 
 [sub_resource type="Resource" id="Resource_8uwh3"]
@@ -25,6 +23,6 @@ metadata/_custom_type_script = "uid://cc3gln338svl5"
 [resource]
 script = ExtResource("4_gih4i")
 _effects = [SubResource("Resource_iixvd")]
-Targets = SubResource("Resource_pew1o")
+TargetingPolicy = SubResource("Resource_pew1o")
 Name = "Draw Focus"
 metadata/_custom_type_script = "uid://bjk1jh8u76jmt"

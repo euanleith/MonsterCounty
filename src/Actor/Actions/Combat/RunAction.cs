@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
 using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
+using MonsterCounty.Combat.Targeting;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
@@ -17,7 +19,7 @@ namespace MonsterCounty.Actor.Actions.Combat
             Name = _name;
         }
         
-        public override CombatActor Do(CombatActor source, Target target)
+        public override List<CombatActor> Do(CombatActor source, Targets targets)
         {
             GD.Print($"{source.Name} holding the line");
             source.CombatController.Party.HoldingTheLine = source.CombatController;
@@ -30,7 +32,7 @@ namespace MonsterCounty.Actor.Actions.Combat
                     combatController.Focus = new CombatControllerAttribute(); // todo normally 'Self' would be applied/loaded here
                 }
             }
-            return base.Do(source, target);
+            return base.Do(source, targets);
         }
     }
 }

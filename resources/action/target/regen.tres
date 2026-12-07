@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="TargetAction" format=3 uid="uid://w0hn2vqmy2mo"]
 
-[ext_resource type="Script" uid="uid://1sun7e6hyoj6" path="res://src/Combat/Targets.cs" id="1_wrtwf"]
+[ext_resource type="Script" uid="uid://1sun7e6hyoj6" path="res://src/Combat/Targeting/TargetingPolicy.cs" id="1_wrtwf"]
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="2_p5i60"]
 [ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Effects/NumericEffect.cs" id="3_ydfsd"]
 [ext_resource type="Script" uid="uid://bjk1jh8u76jmt" path="res://src/Actor/Actions/Combat/TargetAction.cs" id="4_3v1wo"]
 
 [sub_resource type="Resource" id="Resource_wrtwf"]
 script = ExtResource("1_wrtwf")
-Enemies = true
-Allies = true
+Groups = 14
+Pattern = 2
 metadata/_custom_type_script = "uid://1sun7e6hyoj6"
 
 [sub_resource type="Resource" id="Resource_ev2qp"]
@@ -34,6 +34,6 @@ metadata/_custom_type_script = "uid://bclhcjj115f5c"
 [resource]
 script = ExtResource("4_3v1wo")
 _effects = [SubResource("Resource_a43um")]
-Targets = SubResource("Resource_wrtwf")
+TargetingPolicy = SubResource("Resource_wrtwf")
 Name = "Regen"
 metadata/_custom_type_script = "uid://bjk1jh8u76jmt"

@@ -1,8 +1,9 @@
+using System.Collections.Generic;
 using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
-using MonsterCounty.Combat;
 using MonsterCounty.Combat.Effects;
+using MonsterCounty.Combat.Targeting;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
@@ -10,22 +11,25 @@ namespace MonsterCounty.Actor.Actions.Combat
 	public partial class TargetAction : CombatAction
 	{
 		[Export] private Effect[] _effects = [];
-		[Export] public Targets Targets;
+		[Export] public TargetingPolicy TargetingPolicy;
 		
-		public override CombatActor Do(CombatActor source, Target target)
+		public override List<CombatActor> Do(CombatActor source, Targets targets)
 		{
 			CombatController sourceController = source.CombatController;
-			CombatController targetController = target.CombatActor.CombatController;
-			if (sourceController.Focus.CurrentValue != null)
+			foreach (CombatActor targetActor in targets.CombatActors)
 			{
-				GD.Print($"{source.Name} attempted to target {targetController.Actor.Name}," +
-						 $" but was focused on {sourceController.Focus.CurrentValue.Actor.Name}");
-				targetController = sourceController.Focus.CurrentValue;
-				target.CombatActor = targetController.Actor;
+				CombatController targetController = targetActor.CombatController;
+				if (sourceController.Focus.CurrentValue != null)
+				{
+					GD.Print($"{source.Name} attempted to target {targetController.Actor.Name}," +
+							 $" but was focused on {sourceController.Focus.CurrentValue.Actor.Name}");
+					targetController = sourceController.Focus.CurrentValue;
+					targets.CombatActors = [targetController.Actor];
+				}
+				else GD.Print($"{source.Name} targeting {targetController.Actor.Name}");
+				sourceController.EffectInstances.Activate(_effects, sourceController, targetController);
 			}
-			else GD.Print($"{source.Name} targeting {targetController.Actor.Name}");
-			sourceController.EffectInstances.Activate(_effects, sourceController, targetController);
-			return base.Do(source, target);
+			return base.Do(source, targets);
 		}
 	}
 }

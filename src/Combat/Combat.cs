@@ -5,6 +5,7 @@ using MonsterCounty.Actor.Actions.Combat;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Combat.TurnResults;
 using MonsterCounty.Actor.Controllers;
+using MonsterCounty.Combat.Targeting;
 using MonsterCounty.Model;
 
 namespace MonsterCounty.Combat
@@ -42,8 +43,8 @@ namespace MonsterCounty.Combat
 				TurnResult result = combatController.StartTurn();
 				switch (result)
 				{
-					case ActorToDieResult r:
-						if (!OnActorDie(r.Actor)) return;
+					case ActorsToDieResult r:
+						if (r.Actors.Any(actor => !OnActorDie(actor))) return;
 						break;
 					case WaitForInputResult:
 						return;
@@ -55,14 +56,14 @@ namespace MonsterCounty.Combat
 			NextTurn();
 		}
 
-		public void ResolveTurn(CombatPlayer player, CombatAction action, Target target)
+		public void ResolveTurn(CombatPlayer player, CombatAction action, Targets targets)
 		{
 			CombatController combatController = player.CombatController;
-			TurnResult result = combatController.ResolveTurn(player, action, target);
+			TurnResult result = combatController.ResolveTurn(player, action, targets);
 			switch (result)
 			{
-				case ActorToDieResult r:
-					if (!OnActorDie(r.Actor)) return;
+				case ActorsToDieResult r:
+					if (r.Actors.Any(actor => !OnActorDie(actor))) return;
 					break;
 				case RunResult:
 					if (combatController.Party.GetAliveMembersIndices().Count == 1)

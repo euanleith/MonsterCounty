@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://chvl1er3aet18"]
+
+[ext_resource type="Texture2D" uid="uid://xoq7iiwswyc0" path="res://art/enemy/arrow_down.png" id="1_64f34"]
+[ext_resource type="Script" uid="uid://bun73ogmpyhv1" path="res://src/Combat/UI/Arrow.cs" id="1_kdkpw"]
+
+[node name="Arrow" type="Sprite2D" unique_id=567449959]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_64f34")
+script = ExtResource("1_kdkpw")

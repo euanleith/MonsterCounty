@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5qhlg4rdgeqa"]
 
 [ext_resource type="PackedScene" uid="uid://sjxtixbl402j" path="res://scenes/combat/combat_player.tscn" id="1_sx1ru"]
-[ext_resource type="Script" path="csharp://src/Actor/Decisions/FirstDecision.cs:MonsterCounty.Actor.Decisions.FirstDecision`5[MonsterCounty.Actor.Controllers.ActionController`4[MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Target],MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Target].cs" id="6_jsr2d"]
+[ext_resource type="Script" path="csharp://src/Actor/Decisions/FirstDecision.cs:MonsterCounty.Actor.Decisions.FirstDecision`5[MonsterCounty.Actor.Controllers.ActionController`4[System.Collections.Generic.List`1[MonsterCounty.Actor.Combat.CombatActor],MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Targeting.Targets],System.Collections.Generic.List`1[MonsterCounty.Actor.Combat.CombatActor],MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Targeting.Targets].cs" id="6_jsr2d"]
 [ext_resource type="Script" uid="uid://ckkskiskv3i8h" path="res://src/Combat/Attributes/IntAttribute.cs" id="7_jsr2d"]
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="8_2qfdv"]
 [ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="8_dyu7g"]

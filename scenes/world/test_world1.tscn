@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://crlb6673y01ua" path="res://scenes/world/portal.tscn" id="3_etfkh"]
 [ext_resource type="PackedScene" uid="uid://8wgc112a71tx" path="res://scenes/world/spawn.tscn" id="4_6ujm0"]
 [ext_resource type="PackedScene" uid="uid://cl11hwb2dv6b2" path="res://scenes/actor/world/path_world_npc.tscn" id="6_fpffk"]
-[ext_resource type="Script" uid="uid://ouleaeidiyve" path="res://src/Actor/Actions/Combat/CombatAction.cs" id="6_rgkux"]
 [ext_resource type="Script" uid="uid://ckkskiskv3i8h" path="res://src/Combat/Attributes/IntAttribute.cs" id="7_fpffk"]
 [ext_resource type="Script" uid="uid://dhm7pgoyfb35i" path="res://src/Actor/Decisions/Combat/RandomCombatDecision.cs" id="7_jmtjs"]
 [ext_resource type="PackedScene" uid="uid://ddn1j18ymh155" path="res://scenes/actor/world/world_enemy.tscn" id="7_rgkux"]
@@ -70,7 +69,6 @@ rotation = 0.033695105
 position = Vector2(-76, 216)
 
 [node name="CombatController" parent="Enemies/WorldEnemy/Party/CombatEnemy" parent_id_path=PackedInt32Array(434891005, 1594809982) index="3" unique_id=849664991]
-Actions = Array[ExtResource("6_rgkux")]([])
 Decision = SubResource("Resource_rgkux")
 Health = SubResource("Resource_8cb7k")
 Evasion = SubResource("Resource_6brwv")
@@ -79,7 +77,6 @@ Evasion = SubResource("Resource_6brwv")
 visible = false
 
 [node name="CombatController" parent="Enemies/WorldEnemy/Party/CombatEnemy2" index="3" unique_id=849664991]
-Actions = Array[ExtResource("6_rgkux")]([])
 Decision = SubResource("Resource_slk0f")
 Health = SubResource("Resource_h4o0a")
 Evasion = SubResource("Resource_6brwv")
