@@ -1,5 +1,6 @@
 using System;
 using Godot;
+using static MonsterCounty.Utilities.ButtonUtilities;
 
 namespace MonsterCounty.UI
 {
@@ -8,16 +9,19 @@ namespace MonsterCounty.UI
 	{
 		public override void Load(Action<Button, int> loadElement, Action<Button, int> rebindElement)
 		{
-			base.Load(loadElement, rebindElement);	
-			Focus(0);
+			base.Load(loadElement, rebindElement);
+			for (int i = 0; i < Array.Count; i++)
+			{
+				if (i != 0) Array[i].FocusNeighborTop = Array[i - 1].GetPath();
+				if (i != Array.Count - 1) Array[i].FocusNeighborBottom = Array[i + 1].GetPath();
+			}
 		}
 		
 		public void Enable()
 		{
 			foreach (var button in Array)
 			{
-				button.Disabled = false;
-				button.FocusMode = FocusModeEnum.All;
+				EnableButton(button);
 			}
 		}
 
@@ -25,12 +29,13 @@ namespace MonsterCounty.UI
 		{
 			foreach (var button in Array)
 			{
-				button.Disabled = true;
-				button.FocusMode = FocusModeEnum.None;
+				DisableButton(button);
 			}
 		}
 
-		public bool Focus(int index)
+		public new bool GrabFocus() => GrabFocus(0);
+
+		public bool GrabFocus(int index)
 		{
 			if (index < 0 || index >= Array.Count) return false;
 			Array[index].GrabFocus();

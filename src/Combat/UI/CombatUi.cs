@@ -14,6 +14,7 @@ namespace MonsterCounty.Combat.UI
 		[Export] private HealthBarContainer _enemyPartyHealthBars;
 		[Export] private Control _combatPhaseContainer;
 		[Export] private PackedScene _chooseActionScene;
+		[Export] private PackedScene _chooseTargetActionScene;
 		[Export] private PackedScene _chooseTargetScene;
 		
 		private CombatUiContext _context;
@@ -58,22 +59,29 @@ namespace MonsterCounty.Combat.UI
 
 		public void OnActionButtonPressed(CombatAction action)
 		{
-			if (action.GetType() == typeof(TargetAction))
-			{
-				_context.SelectedAction = (TargetAction)action;
-				_context.PossibleTargets = ((TargetAction)action).Targets.GetPossibleTargets(
-					_context.EnemyParty.ToList(),
-					_context.PlayerParty.ToList());
-				if (_context.PossibleTargets.Count > 0)
-				{
-					ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
-					return;
-				}
-			}
-			OnTargetSelected(action);
+			OnActionSelected(action);
 		}
 
-		public void OnTargetSelected(CombatAction selectedAction)
+		public void OnWeaponButtonPressed()
+		{
+			ChangeCombatPhase<ChooseTargetAction>(_chooseTargetActionScene);
+		}
+
+		public void OnTargetActionPressed(TargetAction action)
+		{
+			_context.SelectedAction = action;
+			_context.PossibleTargets = action.Targets.GetPossibleTargets(
+				_context.EnemyParty.ToList(),
+				_context.PlayerParty.ToList());
+			if (_context.PossibleTargets.Count == 0)
+			{
+				GD.Print($"No possible targets for {action.Name}");
+				return;
+			}
+			ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
+		}
+
+		public void OnActionSelected(CombatAction selectedAction)
 		{
 			Combat.Instance.ResolveTurn(_context.CurrentPlayer, selectedAction, _context.SelectedTarget);
 		}

@@ -9,7 +9,6 @@ namespace MonsterCounty.State
 {
 	public struct CombatActorState
 	{
-		public readonly string[] ActionResourcePaths;
 		public readonly string WorldPath;
 		public readonly CombatPosition CombatPosition;
 		public readonly Weapon Weapon;
@@ -21,14 +20,6 @@ namespace MonsterCounty.State
 		public CombatActorState(CombatActor combatActor, WorldActor worldActor=null) : this()
 		{
 			var combatController = combatActor.CombatController;
-			ActionResourcePaths = new string[combatController.Actions.Count];
-			for (var i = 0; i < combatController.Actions.Count; i++)
-			{
-				string resourcePath = combatController.Actions[i].ResourcePath;
-				ActionResourcePaths[i] = resourcePath != "" ?
-					resourcePath :
-					combatController.Actions[i].GetMeta(META_INSTANCE_RESOURCE_PATH).AsString();
-			}
 			if (worldActor != null) WorldPath = GetNodeId(worldActor);
 			CombatPosition = combatController.CombatPosition;
 			Weapon = combatController.Weapon;

@@ -2,27 +2,30 @@ using Godot;
 using MonsterCounty.Actor.Combat;
 using MonsterCounty.Actor.Controllers;
 using MonsterCounty.Combat;
+using MonsterCounty.Combat.Effects;
 
 namespace MonsterCounty.Actor.Actions.Combat
 {
 	[GlobalClass]
 	public partial class TargetAction : CombatAction
 	{
-		[Export] public Targets Targets = new();
+		[Export] private Effect[] _effects = [];
+		[Export] public Targets Targets;
 		
-		public override CombatActor Do(Target target)
+		public override CombatActor Do(CombatActor source, Target target)
 		{
+			CombatController sourceController = source.CombatController;
 			CombatController targetController = target.CombatActor.CombatController;
-			if (Self.Focus.CurrentValue != null)
+			if (sourceController.Focus.CurrentValue != null)
 			{
-				GD.Print($"{Actor.Name} attempted to target {targetController.Actor.Name}," +
-						 $" but was focused on {Self.Focus.CurrentValue.Actor.Name}");
-				targetController = Self.Focus.CurrentValue;
+				GD.Print($"{source.Name} attempted to target {targetController.Actor.Name}," +
+						 $" but was focused on {sourceController.Focus.CurrentValue.Actor.Name}");
+				targetController = sourceController.Focus.CurrentValue;
 				target.CombatActor = targetController.Actor;
 			}
-			else GD.Print($"{Actor.Name} targeting {targetController.Actor.Name}");
-			Self.EffectInstances.Activate(Self.Weapon.Effects, Self, targetController);
-			return base.Do(target);
+			else GD.Print($"{source.Name} targeting {targetController.Actor.Name}");
+			sourceController.EffectInstances.Activate(_effects, sourceController, targetController);
+			return base.Do(source, target);
 		}
 	}
 }

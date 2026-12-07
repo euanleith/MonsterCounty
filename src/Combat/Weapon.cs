@@ -1,5 +1,5 @@
 using Godot;
-using MonsterCounty.Combat.Effects;
+using MonsterCounty.Actor.Actions.Combat;
 
 namespace MonsterCounty.Combat
 {
@@ -7,6 +7,6 @@ namespace MonsterCounty.Combat
 	public partial class Weapon : Resource
 	{
 		[Export] public string Name;
-		[Export] public Effect[] Effects = [];
+		[Export] public TargetAction[] Actions = [];
 	}
 }

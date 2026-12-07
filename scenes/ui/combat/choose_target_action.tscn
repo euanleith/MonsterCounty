@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://gby3sqjbax5l"]
+
+[ext_resource type="Script" uid="uid://ca5f2sx1xnkkx" path="res://src/Combat/UI/ChooseTargetAction.cs" id="1_p7xqe"]
+[ext_resource type="Script" uid="uid://84olbhbdf6hm" path="res://src/UI/ButtonContainer.cs" id="2_8782l"]
+[ext_resource type="Texture2D" uid="uid://xoq7iiwswyc0" path="res://art/enemy/arrow_down.png" id="3_7cros"]
+[ext_resource type="Script" uid="uid://bun73ogmpyhv1" path="res://src/Combat/UI/Arrow.cs" id="4_8782l"]
+
+[node name="ChooseTargetAction" type="Control" unique_id=818073594 node_paths=PackedStringArray("_targetActionButtons", "_playerArrow")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p7xqe")
+_targetActionButtons = NodePath("ButtonContainer")
+_playerArrow = NodePath("PlayerArrow")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1126952105]
+layout_mode = 0
+offset_left = 552.0
+offset_top = 416.0
+offset_right = 627.0
+offset_bottom = 482.0
+script = ExtResource("2_8782l")
+
+[node name="Button0" type="Button" parent="ButtonContainer" unique_id=896690488]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="Button1" type="Button" parent="ButtonContainer" unique_id=477282360]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="Button2" type="Button" parent="ButtonContainer" unique_id=90538592]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="Button3" type="Button" parent="ButtonContainer" unique_id=1397981900]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="PlayerArrow" type="Sprite2D" parent="." unique_id=847416663]
+position = Vector2(224, 336)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_7cros")
+script = ExtResource("4_8782l")

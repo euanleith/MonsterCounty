@@ -41,7 +41,7 @@ namespace MonsterCounty.Actor.Controllers
 			var currentAction = NextAction();
 			if (currentAction == null) return;
 			_prevPosition = Actor.Position;
-			Actor.Position = currentAction.Do(delta);
+			Actor.Position = currentAction.Do(Actor, delta);
 			Actor.Velocity = Vector2.Zero;
 			if (_prevPosition != Actor.Position)
 			{

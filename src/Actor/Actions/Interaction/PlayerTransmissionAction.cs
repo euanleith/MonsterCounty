@@ -1,4 +1,5 @@
 using Godot;
+using MonsterCounty.Actor.World;
 using MonsterCounty.Model;
 using MonsterCounty.Utilities;
 using static MonsterCounty.Utilities.InputManager;
@@ -12,9 +13,9 @@ namespace MonsterCounty.Actor.Actions.Interaction
 
 		protected override uint GetCollisionMask() => Layers.ToLayerMask(Layers.NPC, Layers.INTERACTABLE);
 
-		public override CustomVoid Do(CustomVoid context)
+		public override CustomVoid Do(WorldActor actor, CustomVoid context)
 		{
-			Actor.GetTree().Paused = true;
+			actor.GetTree().Paused = true;
 			Responder.Respond();
 			return null;
 		}

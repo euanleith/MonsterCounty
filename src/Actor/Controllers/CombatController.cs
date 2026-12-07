@@ -12,7 +12,6 @@ using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
 using MonsterCounty.Combat.Effects;
 using MonsterCounty.State;
-using static MonsterCounty.Utilities.SceneUtilities;
 
 namespace MonsterCounty.Actor.Controllers
 {
@@ -52,6 +51,12 @@ namespace MonsterCounty.Actor.Controllers
 			MonsterCounty.Combat.Combat.ActorDying += OnActorDie;
 		}
 
+		protected override void LoadActions()
+		{
+			Actions.AddRange(Weapon.Actions);
+			base.LoadActions();
+		}
+
 		public override void _ExitTree()
 		{
 			MonsterCounty.Combat.Combat.ActorDying -= OnActorDie;
@@ -59,13 +64,6 @@ namespace MonsterCounty.Actor.Controllers
 		
 		public void LoadGameState(CombatActorState state)
 		{
-			Actions = [];
-			foreach (var path in state.ActionResourcePaths)
-			{
-				CombatAction action = GD.Load<CombatAction>(path).Duplicate(true) as CombatAction;
-				action.SetMeta(META_INSTANCE_RESOURCE_PATH, path);
-				Actions.Add(action);
-			}
 			CombatPosition = state.CombatPosition;
 			Weapon = state.Weapon;
 			Health = state.Health;
@@ -88,9 +86,9 @@ namespace MonsterCounty.Actor.Controllers
 			return new PassResult(); // shouldn't be returned
 		}
 		
-		public virtual TurnResult ResolveTurn(CombatAction action, Target target) => null;
+		public virtual TurnResult ResolveTurn(CombatActor source, CombatAction action, Target target) => null;
 		
-		public CombatActor TakeTurn()
+		public CombatActor TakeTurn(CombatActor actor)
 		{
 			Target target = null;
 			var decision = Decision.Choose(this);
@@ -99,7 +97,7 @@ namespace MonsterCounty.Actor.Controllers
 				ChangePosition(combatDecision.CombatPosition);
 				target = combatDecision.Target;
 			}
-			return decision.Action.Do(target);
+			return decision.Action.Do(actor, target);
 		}
 		
 		public bool ChangePosition(CombatPosition position)

@@ -17,7 +17,7 @@ namespace MonsterCounty.Combat.UI
 		{
 			_context = context;
 			
-			_button.Pressed += () => _context.Ui.OnTargetSelected(_context.SelectedAction);
+			_button.Pressed += () => _context.Ui.OnActionSelected(_context.SelectedAction);
 			_button.GrabFocus();
 			
 			int index = _arrow.LoadAndBind(_context.PossibleTargets);

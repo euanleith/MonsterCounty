@@ -1,28 +1,11 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://c4742mhftx776"]
 
-[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_so4hp"]
-[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Effects/NumericEffect.cs" id="2_se0sf"]
+[ext_resource type="Resource" uid="uid://w0hn2vqmy2mo" path="res://resources/action/target/regen.tres" id="1_0cjin"]
+[ext_resource type="Resource" uid="uid://d2h06h3qep3ss" path="res://resources/action/target/attack.tres" id="1_se0sf"]
 [ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="2_so4hp"]
-
-[sub_resource type="Resource" id="Resource_so4hp"]
-script = ExtResource("1_so4hp")
-NSides = 6
-metadata/_custom_type_script = "uid://bc8n0icklrh2r"
-
-[sub_resource type="Resource" id="Resource_se0sf"]
-script = ExtResource("1_so4hp")
-NDice = 2
-NSides = 6
-metadata/_custom_type_script = "uid://bc8n0icklrh2r"
-
-[sub_resource type="Resource" id="Resource_n145a"]
-script = ExtResource("2_se0sf")
-_strength = SubResource("Resource_so4hp")
-_toHit = SubResource("Resource_se0sf")
-Persistent = true
-metadata/_custom_type_script = "uid://bclhcjj115f5c"
+[ext_resource type="Resource" uid="uid://cqop4fwg8x8tk" path="res://resources/action/target/evade.tres" id="3_se0sf"]
 
 [resource]
 script = ExtResource("2_so4hp")
 Name = "Revolver"
-Effects = [SubResource("Resource_n145a")]
+Actions = [ExtResource("1_se0sf"), ExtResource("1_0cjin"), ExtResource("3_se0sf")]

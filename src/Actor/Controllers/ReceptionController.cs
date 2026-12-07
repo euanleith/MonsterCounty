@@ -25,7 +25,7 @@ namespace MonsterCounty.Actor.Controllers
         
         public void Respond()
         {
-            NextAction()?.Do(null);
+            NextAction()?.Do(Actor, null);
         }
     }
 }

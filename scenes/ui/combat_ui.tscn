@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwmonamq4qjui" path="res://src/Combat/UI/CombatUi.cs" id="1_ynof4"]
 [ext_resource type="PackedScene" uid="uid://dul0s0wqxttwu" path="res://scenes/ui/health_bar_container.tscn" id="2_ynof4"]
+[ext_resource type="PackedScene" uid="uid://gby3sqjbax5l" path="res://scenes/ui/combat/choose_target_action.tscn" id="3_8twgj"]
 [ext_resource type="PackedScene" uid="uid://bo3srv7o7poci" path="res://scenes/ui/combat/choose_target.tscn" id="3_ph8cy"]
 [ext_resource type="PackedScene" uid="uid://bmo55y6pxigjt" path="res://scenes/ui/combat/choose_action.tscn" id="6_ph8cy"]
 
@@ -11,6 +12,7 @@ _playerPartyHealthBars = NodePath("Control/PlayerHealthBarContainer")
 _enemyPartyHealthBars = NodePath("Control/EnemyHealthBarContainer")
 _combatPhaseContainer = NodePath("CombatPhaseContainer")
 _chooseActionScene = ExtResource("6_ph8cy")
+_chooseTargetActionScene = ExtResource("3_8twgj")
 _chooseTargetScene = ExtResource("3_ph8cy")
 
 [node name="Control" type="Control" parent="." unique_id=271382392]

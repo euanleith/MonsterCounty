@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://c5qhlg4rdgeqa"]
 
 [ext_resource type="PackedScene" uid="uid://sjxtixbl402j" path="res://scenes/combat/combat_player.tscn" id="1_sx1ru"]
-[ext_resource type="Resource" uid="uid://b1qnlot03ansh" path="res://resources/action/target_action.tres" id="2_sx1ru"]
-[ext_resource type="Script" uid="uid://ouleaeidiyve" path="res://src/Actor/Actions/Combat/CombatAction.cs" id="2_wrouv"]
 [ext_resource type="Script" path="csharp://src/Actor/Decisions/FirstDecision.cs:MonsterCounty.Actor.Decisions.FirstDecision`5[MonsterCounty.Actor.Controllers.ActionController`4[MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Target],MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Combat.CombatActor,MonsterCounty.Actor.Actions.Combat.CombatAction,MonsterCounty.Combat.Target].cs" id="6_jsr2d"]
-[ext_resource type="Resource" uid="uid://de33ln78gooia" path="res://resources/action/run_action.tres" id="6_n1o6a"]
-[ext_resource type="Resource" uid="uid://b8gotq32a8012" path="res://resources/action/defend_action.tres" id="6_wrouv"]
 [ext_resource type="Script" uid="uid://ckkskiskv3i8h" path="res://src/Combat/Attributes/IntAttribute.cs" id="7_jsr2d"]
 [ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="8_2qfdv"]
 [ext_resource type="Script" uid="uid://du0reolka4366" path="res://src/Utilities/Dice.cs" id="8_dyu7g"]
 [ext_resource type="Script" uid="uid://bjs75ajwcm5wp" path="res://src/Combat/Attributes/DiceAttribute.cs" id="8_n1o6a"]
-[ext_resource type="Resource" uid="uid://c27yxshakakvk" path="res://resources/weapon/healing.tres" id="11_2qfdv"]
+[ext_resource type="Resource" uid="uid://b538656uhwaok" path="res://resources/weapon/claws.tres" id="10_dyu7g"]
 
 [sub_resource type="Resource" id="Resource_n1o6a"]
 script = ExtResource("6_jsr2d")
@@ -20,12 +16,12 @@ script = ExtResource("7_jsr2d")
 BaseValue = 5
 metadata/_custom_type_script = "uid://ckkskiskv3i8h"
 
-[sub_resource type="Resource" id="Resource_2qfdv"]
+[sub_resource type="Resource" id="Resource_wrouv"]
 script = ExtResource("8_2qfdv")
 
-[sub_resource type="Resource" id="Resource_sh3ig"]
+[sub_resource type="Resource" id="Resource_jsr2d"]
 script = ExtResource("8_dyu7g")
-Array = Array[ExtResource("8_2qfdv")]([SubResource("Resource_2qfdv")])
+Array = Array[ExtResource("8_2qfdv")]([SubResource("Resource_wrouv")])
 
 [sub_resource type="Resource" id="Resource_yr8cy"]
 script = ExtResource("8_n1o6a")
@@ -33,9 +29,8 @@ script = ExtResource("8_n1o6a")
 [node name="CombatPlayer2" unique_id=1566038033 instance=ExtResource("1_sx1ru")]
 
 [node name="CombatController" parent="." index="3" unique_id=380955144]
-Actions = Array[ExtResource("2_wrouv")]([ExtResource("2_sx1ru"), ExtResource("6_wrouv"), ExtResource("6_n1o6a")])
 Decision = SubResource("Resource_n1o6a")
 Health = SubResource("Resource_dyu7g")
 Evasion = SubResource("Resource_yr8cy")
 CombatPosition = 2
-Weapon = ExtResource("11_2qfdv")
+Weapon = ExtResource("10_dyu7g")

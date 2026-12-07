@@ -8,6 +8,15 @@ namespace MonsterCounty.Actor.Controllers
 {
     public partial class PlayerCombatController : CombatController
     {
+        protected override void LoadActions()
+        {
+            Actions = [
+                new DefendAction(),
+                new RunAction()
+            ];
+            base.LoadActions();
+        }
+        
         public override TurnResult StartTurn()
         {
             base.StartTurn();
@@ -16,9 +25,9 @@ namespace MonsterCounty.Actor.Controllers
             return new WaitForInputResult();
         }
 		
-        public override TurnResult ResolveTurn(CombatAction action, Target target)
+        public override TurnResult ResolveTurn(CombatActor source, CombatAction action, Target target)
         {
-            CombatActor actorToDie = action.Do(target);
+            CombatActor actorToDie = action.Do(source, target);
             if (actorToDie != null) return new ActorToDieResult(actorToDie);
             if (Party.HoldingTheLine == this) return new RunResult();
             return new PassResult();

@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://dmg6cgbqsciw1"]
 
 [ext_resource type="PackedScene" uid="uid://sjxtixbl402j" path="res://scenes/combat/combat_player.tscn" id="1_2xrh7"]
-[ext_resource type="Resource" uid="uid://b1qnlot03ansh" path="res://resources/action/target_action.tres" id="2_2xrh7"]
-[ext_resource type="Script" uid="uid://ouleaeidiyve" path="res://src/Actor/Actions/Combat/CombatAction.cs" id="2_qebru"]
-[ext_resource type="Resource" uid="uid://de33ln78gooia" path="res://resources/action/run_action.tres" id="6_fxqgw"]
 [ext_resource type="Script" uid="uid://ckkskiskv3i8h" path="res://src/Combat/Attributes/IntAttribute.cs" id="6_gdlfi"]
-[ext_resource type="Resource" uid="uid://b8gotq32a8012" path="res://resources/action/defend_action.tres" id="6_qebru"]
-[ext_resource type="Resource" uid="uid://rmdhu8wspe3o" path="res://resources/weapon/draw_focus.tres" id="7_qebru"]
+[ext_resource type="Resource" uid="uid://c4742mhftx776" path="res://resources/weapon/revolver.tres" id="6_s0kgp"]
 
 [sub_resource type="Resource" id="Resource_fxqgw"]
 script = ExtResource("6_gdlfi")
@@ -16,7 +12,6 @@ metadata/_custom_type_script = "uid://ckkskiskv3i8h"
 [node name="CombatPlayer" unique_id=1566038033 instance=ExtResource("1_2xrh7")]
 
 [node name="CombatController" parent="." index="3" unique_id=380955144]
-Actions = Array[ExtResource("2_qebru")]([ExtResource("2_2xrh7"), ExtResource("6_qebru"), ExtResource("6_fxqgw")])
 Health = SubResource("Resource_fxqgw")
 CombatPosition = 3
-Weapon = ExtResource("7_qebru")
+Weapon = ExtResource("6_s0kgp")

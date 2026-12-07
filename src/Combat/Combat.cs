@@ -58,7 +58,7 @@ namespace MonsterCounty.Combat
 		public void ResolveTurn(CombatPlayer player, CombatAction action, Target target)
 		{
 			CombatController combatController = player.CombatController;
-			TurnResult result = combatController.ResolveTurn(action, target);
+			TurnResult result = combatController.ResolveTurn(player, action, target);
 			switch (result)
 			{
 				case ActorToDieResult r:

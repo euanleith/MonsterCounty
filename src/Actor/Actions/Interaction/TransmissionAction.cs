@@ -19,8 +19,8 @@ namespace MonsterCounty.Actor.Actions.Interaction
 		{
 			base.CustomInit(actor);
 			
-			_hitbox = ConstructHitbox(_range, Actor.VisualController.GetSize());
-			Actor.AddChild(_hitbox);
+			_hitbox = ConstructHitbox(_range, actor.VisualController.GetSize());
+			actor.AddChild(_hitbox);
 			_hitbox.CollisionMask = GetCollisionMask();
 			_hitbox.BodyEntered += BodyEntered;
 			_hitbox.BodyExited += BodyExited;

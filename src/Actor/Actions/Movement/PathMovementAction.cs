@@ -15,20 +15,20 @@ namespace MonsterCounty.Actor.Actions.Movement
 			base.CustomInit(actor);
 			try
 			{
-				_path = Actor.MovementController.GetNode<Path2D>("Path2D");
-				_path.Owner = Actor;
+				_path = actor.MovementController.GetNode<Path2D>("Path2D");
+				_path.Owner = actor;
 				_pathFollow = _path.GetNode<PathFollow2D>("PathFollow2D");
 			}
 			catch (Exception)
 			{
-				GD.PushError($"MovementController with PathMovementAction for {Actor.GetType().Name} missing Path2D/PathFollow2D child.");
+				GD.PushError($"MovementController with PathMovementAction for {actor.GetType().Name} missing Path2D/PathFollow2D child.");
 			}
 		}
 
-		public override Vector2 Do(double delta)
+		public override Vector2 Do(WorldActor actor, double delta)
 		{
 			_pathFollow.Progress = Mathf.Wrap(
-				_pathFollow.Progress + Actor.MovementController.Speed * (float)delta,
+				_pathFollow.Progress + actor.MovementController.Speed * (float)delta,
 				0f,
 				_path.Curve.GetBakedLength()
 			);

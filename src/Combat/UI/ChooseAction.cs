@@ -1,13 +1,14 @@
 using System;
 using Godot;
 using MonsterCounty.Actor.Actions.Combat;
-using MonsterCounty.Actor.Controllers;
 using MonsterCounty.UI;
+using static MonsterCounty.Utilities.ButtonUtilities;
 
 namespace MonsterCounty.Combat.UI
 {
 	public partial class ChooseAction : Control, CombatUiPhase
 	{
+		[Export] private Button _weaponButton;
 		[Export] private ButtonContainer _actionButtons;
 		[Export] private Button _positionButton;
 		[Export] private Arrow _playerArrow;
@@ -18,6 +19,10 @@ namespace MonsterCounty.Combat.UI
 		public void Load(CombatUiContext context)
 		{
 			_context = context;
+			
+			_weaponButton.Text = _context.CurrentPlayer.CombatController.Weapon.Name;
+			_weaponButton.Pressed += _context.Ui.OnWeaponButtonPressed;
+			_weaponButton.GrabFocus();
 			
 			_actionButtons.Load(LoadActionButton, RebindActionButton);
 			_actionButtons.Rebind();
@@ -36,11 +41,7 @@ namespace MonsterCounty.Combat.UI
 
 		private void RebindActionButton(Button button, int index)
 		{
-			CombatController combatController = _context.CurrentPlayer.CombatController;
-			CombatAction action = combatController.Actions[index];
-			button.Text = action.GetType() == typeof(TargetAction) ? 
-				combatController.Weapon.Name : 
-				action.Name;
+			button.Text = _context.CurrentPlayer.CombatController.Actions[index].Name;
 		}
 		
 		private void OnPositionButtonPressed()
@@ -51,6 +52,7 @@ namespace MonsterCounty.Combat.UI
 				return;
 			}
 			_inputEvent = PlayerPositionSelectionInput;
+			DisableButton(_weaponButton);
 			_actionButtons.Disable();
 		}
 		
@@ -66,12 +68,13 @@ namespace MonsterCounty.Combat.UI
 				wantsToMove = false;
 			}
 			else return;
+			EnableButton(_weaponButton);
 			_actionButtons.Enable();
 			if (wantsToMove)
 			{
 				_context.CurrentPlayer.CombatController.ChangePosition(target);
 				_playerArrow.Rebind(_context.CurrentPlayer);
-				_actionButtons.Focus(0);
+				_weaponButton.GrabFocus();
 			}
 			_inputEvent = null;
 		}

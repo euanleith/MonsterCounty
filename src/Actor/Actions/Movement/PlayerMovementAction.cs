@@ -1,5 +1,6 @@
 using Godot;
 using MonsterCounty.Actor.Controllers;
+using MonsterCounty.Actor.World;
 using static MonsterCounty.Utilities.InputManager;
 using static MonsterCounty.Utilities.VectorUtilities;
 
@@ -8,9 +9,9 @@ namespace MonsterCounty.Actor.Actions.Movement
 	[GlobalClass]
 	public partial class PlayerMovementAction : MovementAction
 	{
-		public override Vector2 Do(double delta)
+		public override Vector2 Do(WorldActor actor, double delta)
 		{
-			MovementController movementController = Actor.MovementController;
+			MovementController movementController = actor.MovementController;
 			Vector2 velocity = ClampDirection(GetMovementInput());
 			if (GetRunInput())
 			{
@@ -22,7 +23,7 @@ namespace MonsterCounty.Actor.Actions.Movement
 				movementController.IsRunning = false;
 				velocity *= movementController.Speed;
 			}
-			return Actor.Position + velocity * (float)delta;
+			return actor.Position + velocity * (float)delta;
 		}
 	}
 }

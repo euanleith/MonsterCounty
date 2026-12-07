@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="TargetAction" format=3 uid="uid://d2h06h3qep3ss"]
+
+[ext_resource type="Script" uid="uid://1sun7e6hyoj6" path="res://src/Combat/Targets.cs" id="1_y6gmi"]
+[ext_resource type="Script" uid="uid://bjk1jh8u76jmt" path="res://src/Actor/Actions/Combat/TargetAction.cs" id="2_kj34g"]
+[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="2_w8jyq"]
+[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Effects/NumericEffect.cs" id="3_18qfx"]
+
+[sub_resource type="Resource" id="Resource_w8jyq"]
+script = ExtResource("1_y6gmi")
+Enemies = true
+Allies = true
+metadata/_custom_type_script = "uid://1sun7e6hyoj6"
+
+[sub_resource type="Resource" id="Resource_bxp48"]
+script = ExtResource("2_w8jyq")
+NSides = 4
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_hxsln"]
+script = ExtResource("2_w8jyq")
+NDice = 2
+NSides = 6
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_6i3eb"]
+script = ExtResource("3_18qfx")
+_strength = SubResource("Resource_bxp48")
+_toHit = SubResource("Resource_hxsln")
+Persistent = true
+metadata/_custom_type_script = "uid://bclhcjj115f5c"
+
+[resource]
+script = ExtResource("2_kj34g")
+_effects = [SubResource("Resource_6i3eb")]
+Targets = SubResource("Resource_w8jyq")
+Name = "Attack"
+metadata/_custom_type_script = "uid://bjk1jh8u76jmt"

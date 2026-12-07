@@ -5,12 +5,7 @@ namespace MonsterCounty.Actor.Actions
     // todo reorder like TActor, TContext, TResult
     public abstract partial class ControllerAction<TResult, TActor, TContext> : Resource
     {
-        protected TActor Actor { get; private set; }
-        
-        public virtual void CustomInit(TActor actor)
-        {
-            Actor = actor;
-        }
+        public virtual void CustomInit(TActor actor) { }
         
         public virtual void Reactivate(Actor actor) {}
         
@@ -20,6 +15,6 @@ namespace MonsterCounty.Actor.Actions
 
         public bool ShouldDo() => WantsToDo() && CanDo();
 
-        public abstract TResult Do(TContext context);
+        public abstract TResult Do(TActor actor, TContext context);
     }
 }

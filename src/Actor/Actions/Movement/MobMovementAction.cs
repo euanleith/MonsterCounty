@@ -1,4 +1,5 @@
 using Godot;
+using MonsterCounty.Actor.World;
 
 namespace MonsterCounty.Actor.Actions.Movement
 {
@@ -6,23 +7,23 @@ namespace MonsterCounty.Actor.Actions.Movement
 	public partial class MobMovementAction : MovementAction
 	{
 		private Vector2 _velocity;
-		public void CustomInit(PathFollow2D spawnLocation)
+		public void CustomInit(WorldActor actor, PathFollow2D spawnLocation)
 		{
-			base.CustomInit(Actor);
+			base.CustomInit(actor);
 			
 			spawnLocation.ProgressRatio = GD.Randf();
 			float direction = spawnLocation.Rotation + Mathf.Pi / 2;
 
-			Actor.Position = spawnLocation.Position;
+			actor.Position = spawnLocation.Position;
 
 			direction += (float)GD.RandRange(-Mathf.Pi / 4, Mathf.Pi / 4);
-			var velocity = new Vector2(Actor.MovementController.Speed, 0);
+			var velocity = new Vector2(actor.MovementController.Speed, 0);
 			_velocity = velocity.Rotated(direction);
 		}
 		
-		public override Vector2 Do(double delta)
+		public override Vector2 Do(WorldActor actor, double delta)
 		{
-			return Actor.Position + _velocity * (float)delta;
+			return actor.Position + _velocity * (float)delta;
 		}
 	}
 }

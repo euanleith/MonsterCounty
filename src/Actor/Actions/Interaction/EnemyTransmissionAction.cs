@@ -1,4 +1,5 @@
 using Godot;
+using MonsterCounty.Actor.World;
 using MonsterCounty.Model;
 using MonsterCounty.Scene;
 using MonsterCounty.Utilities;
@@ -8,9 +9,9 @@ namespace MonsterCounty.Actor.Actions.Interaction
     [GlobalClass]
     public partial class EnemyTransmissionAction : TransmissionAction
     {
-        public override CustomVoid Do(CustomVoid context)
+        public override CustomVoid Do(WorldActor actor, CustomVoid context)
         {
-            SceneManager.Instance.Get().ChangeToCombatScene(Actor.GetTree(), Actor);
+            SceneManager.Instance.Get().ChangeToCombatScene(actor.GetTree(), actor);
             return null;
         }
 

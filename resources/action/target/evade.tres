@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="TargetAction" format=3 uid="uid://cqop4fwg8x8tk"]
+
+[ext_resource type="Script" uid="uid://1sun7e6hyoj6" path="res://src/Combat/Targets.cs" id="1_cymkw"]
+[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="2_3sxge"]
+[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Effects/NumericEffect.cs" id="3_5kfh7"]
+[ext_resource type="Script" uid="uid://bjk1jh8u76jmt" path="res://src/Actor/Actions/Combat/TargetAction.cs" id="4_e62lk"]
+
+[sub_resource type="Resource" id="Resource_cymkw"]
+script = ExtResource("1_cymkw")
+Enemies = true
+Allies = true
+metadata/_custom_type_script = "uid://1sun7e6hyoj6"
+
+[sub_resource type="Resource" id="Resource_7xfiq"]
+script = ExtResource("2_3sxge")
+NSides = 4
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_rd7qx"]
+script = ExtResource("2_3sxge")
+NDice = 1000
+metadata/_custom_type_script = "uid://bc8n0icklrh2r"
+
+[sub_resource type="Resource" id="Resource_qf1bp"]
+script = ExtResource("3_5kfh7")
+_attribute = 1
+_operation = 0
+_strength = SubResource("Resource_7xfiq")
+_toHit = SubResource("Resource_rd7qx")
+Duration = 2
+metadata/_custom_type_script = "uid://bclhcjj115f5c"
+
+[resource]
+script = ExtResource("4_e62lk")
+_effects = [SubResource("Resource_qf1bp")]
+Targets = SubResource("Resource_cymkw")
+Name = "Evade"
+metadata/_custom_type_script = "uid://bjk1jh8u76jmt"

@@ -1,27 +1,11 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://b538656uhwaok"]
 
-[ext_resource type="Script" uid="uid://bc8n0icklrh2r" path="res://src/Utilities/Die.cs" id="1_yie8a"]
+[ext_resource type="Resource" uid="uid://d2h06h3qep3ss" path="res://resources/action/target/attack.tres" id="1_lyenv"]
 [ext_resource type="Script" uid="uid://cvp0eorw0j2fj" path="res://src/Combat/Weapon.cs" id="2_lyenv"]
-[ext_resource type="Script" uid="uid://bclhcjj115f5c" path="res://src/Combat/Effects/NumericEffect.cs" id="2_yie8a"]
-
-[sub_resource type="Resource" id="Resource_lyenv"]
-script = ExtResource("1_yie8a")
-NSides = 4
-metadata/_custom_type_script = "uid://bc8n0icklrh2r"
-
-[sub_resource type="Resource" id="Resource_yie8a"]
-script = ExtResource("1_yie8a")
-NSides = 6
-metadata/_custom_type_script = "uid://bc8n0icklrh2r"
-
-[sub_resource type="Resource" id="Resource_fow6g"]
-script = ExtResource("2_yie8a")
-_strength = SubResource("Resource_lyenv")
-_toHit = SubResource("Resource_yie8a")
-Persistent = true
-metadata/_custom_type_script = "uid://bclhcjj115f5c"
+[ext_resource type="Resource" uid="uid://w0hn2vqmy2mo" path="res://resources/action/target/regen.tres" id="2_yie8a"]
+[ext_resource type="Resource" uid="uid://dtrj175scbi3b" path="res://resources/action/target/draw_focus.tres" id="3_yie8a"]
 
 [resource]
 script = ExtResource("2_lyenv")
 Name = "Claws"
-Effects = [SubResource("Resource_fow6g")]
+Actions = [ExtResource("1_lyenv"), ExtResource("2_yie8a"), ExtResource("3_yie8a")]

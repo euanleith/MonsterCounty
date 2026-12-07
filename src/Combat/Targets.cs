@@ -4,6 +4,7 @@ using MonsterCounty.Actor.Combat;
 
 namespace MonsterCounty.Combat
 {
+    [GlobalClass]
     public partial class Targets : Resource
     {
         [Export] public bool Enemies;
@@ -19,6 +20,11 @@ namespace MonsterCounty.Combat
             if (Allies) possibleTargetsList.AddRange(allies);
             if (alive) possibleTargetsList.RemoveAll(actor => !actor.CombatController.IsAlive);
             return possibleTargetsList;
+        }
+
+        public override string ToString()
+        {
+            return $"Enemies: {Enemies}, Allies: {Allies}";
         }
     }
 }

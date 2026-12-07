@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://xoq7iiwswyc0" path="res://art/enemy/arrow_down.png" id="3_a3l14"]
 [ext_resource type="Script" uid="uid://bun73ogmpyhv1" path="res://src/Combat/UI/Arrow.cs" id="4_eh6oc"]
 
-[node name="ChooseAction" type="Control" unique_id=818073594 node_paths=PackedStringArray("_actionButtons", "_positionButton", "_playerArrow")]
+[node name="ChooseAction" type="Control" unique_id=818073594 node_paths=PackedStringArray("_weaponButton", "_actionButtons", "_positionButton", "_playerArrow")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,40 +13,45 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gefpa")
+_weaponButton = NodePath("WeaponButton")
 _actionButtons = NodePath("ButtonContainer")
 _positionButton = NodePath("PositionButton")
 _playerArrow = NodePath("PlayerArrow")
 
+[node name="WeaponButton" type="Button" parent="." unique_id=604082232]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 426.0
+offset_right = 626.0
+offset_bottom = 457.0
+focus_neighbor_bottom = NodePath("../ButtonContainer/Button0")
+text = "Weapon"
+
 [node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1126952105]
 layout_mode = 0
 offset_left = 552.0
-offset_top = 416.0
+offset_top = 462.0
 offset_right = 627.0
-offset_bottom = 482.0
+offset_bottom = 528.0
 script = ExtResource("1_440wy")
 
 [node name="Button0" type="Button" parent="ButtonContainer" unique_id=896690488]
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../Button1")
+focus_neighbor_top = NodePath("../../WeaponButton")
 text = "button 0"
 
 [node name="Button1" type="Button" parent="ButtonContainer" unique_id=477282360]
 layout_mode = 2
-focus_neighbor_top = NodePath("../Button0")
-focus_neighbor_bottom = NodePath("../Button2")
+focus_neighbor_bottom = NodePath("../../PositionButton")
 text = "button 1"
-
-[node name="Button2" type="Button" parent="ButtonContainer" unique_id=90538592]
-layout_mode = 2
-focus_neighbor_top = NodePath("../Button1")
-text = "button 2"
 
 [node name="PositionButton" type="Button" parent="." unique_id=768766035]
 layout_mode = 0
-offset_left = 556.0
-offset_top = 534.0
-offset_right = 627.0
-offset_bottom = 565.0
+offset_left = 554.0
+offset_top = 535.0
+offset_right = 625.0
+offset_bottom = 566.0
+focus_neighbor_top = NodePath("../ButtonContainer/Button1")
 text = "Position"
 
 [node name="PlayerArrow" type="Sprite2D" parent="." unique_id=506691065]

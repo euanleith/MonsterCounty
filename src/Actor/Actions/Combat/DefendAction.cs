@@ -1,5 +1,6 @@
 using Godot;
 using MonsterCounty.Actor.Combat;
+using MonsterCounty.Actor.Controllers;
 using MonsterCounty.Combat;
 using MonsterCounty.Combat.Attributes;
 using MonsterCounty.Combat.ConflictPolicies;
@@ -12,10 +13,17 @@ namespace MonsterCounty.Actor.Actions.Combat
     public partial class DefendAction : CombatAction
     {
         private static readonly Die ToDefend = new(1, 6);
-        
-        public override CombatActor Do(Target target)
+        private string _name = "Defend";
+
+        public override void CustomInit(CombatActor actor)
         {
-            GD.Print($"{Actor.Name} defending");
+            base.CustomInit(actor);
+            Name = _name;
+        }
+
+        public override CombatActor Do(CombatActor source, Target target)
+        {
+            GD.Print($"{source.Name} defending");
             NumericEffect evasionEffect = new(
                 toHit: new Die(1000, 1),
                 applicationTiming: EffectApplicationTiming.Immediate,
@@ -25,8 +33,9 @@ namespace MonsterCounty.Actor.Actions.Combat
                 operation: Operation.Add,
                 strength: ToDefend,
                 stackingPolicy: StackingPolicy.Stack);
-            Self.EffectInstances.Activate([evasionEffect], Self, Self);
-            return base.Do(target);
+            CombatController combatController = source.CombatController;
+            combatController.EffectInstances.Activate([evasionEffect], combatController, combatController);
+            return base.Do(source, target);
         }
     }
 }
