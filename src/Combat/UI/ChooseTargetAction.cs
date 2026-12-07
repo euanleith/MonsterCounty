@@ -41,5 +41,14 @@ namespace MonsterCounty.Combat.UI
                 button.Text = actions[index].Name;
             }
         }
+        
+        public override void _UnhandledKeyInput(InputEvent @event)
+        {
+            if (@event.IsActionPressed("ui_cancel"))
+            {
+                _context.Ui.OnCancelTargetActionPressed();
+                GetViewport().SetInputAsHandled();
+            }
+        }
     }
 }

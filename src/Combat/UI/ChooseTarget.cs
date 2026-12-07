@@ -52,6 +52,15 @@ namespace MonsterCounty.Combat.UI
 				   selectedParty == _context.PlayerParty;
 		}
 		
+		public override void _UnhandledKeyInput(InputEvent @event)
+		{
+			if (@event.IsActionPressed("ui_cancel"))
+			{
+				_context.Ui.OnCancelTargetPressed();
+				GetViewport().SetInputAsHandled();
+			}
+		}
+		
 		public override void _UnhandledInput(InputEvent inputEvent) => _inputEvent?.Invoke(inputEvent);
 	}
 }

@@ -81,9 +81,19 @@ namespace MonsterCounty.Combat.UI
 			ChangeCombatPhase<ChooseTarget>(_chooseTargetScene);
 		}
 
+		public void OnCancelTargetActionPressed()
+		{
+			ChangeCombatPhase<ChooseAction>(_chooseActionScene);
+		}
+
 		public void OnActionSelected(CombatAction selectedAction)
 		{
 			Combat.Instance.ResolveTurn(_context.CurrentPlayer, selectedAction, _context.SelectedTarget);
+		}
+
+		public void OnCancelTargetPressed()
+		{
+			ChangeCombatPhase<ChooseTargetAction>(_chooseTargetActionScene);
 		}
 
 		private void BindHealthBar(HealthBar bar, CombatActor actor)
