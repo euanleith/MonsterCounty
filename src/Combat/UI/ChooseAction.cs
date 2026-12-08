@@ -28,6 +28,7 @@ namespace MonsterCounty.Combat.UI
 			_actionButtons.Rebind();
 			
 			_positionButton.Pressed += OnPositionButtonPressed;
+			if (_context.CurrentPlayer.CombatController.HasChangedPosition) DisableButton(_positionButton);
 			
 			_playerArrow.Load();
 			_playerArrow.Rebind(_context.CurrentPlayer);
@@ -75,6 +76,7 @@ namespace MonsterCounty.Combat.UI
 				_context.CurrentPlayer.CombatController.ChangePosition(target);
 				_playerArrow.Rebind(_context.CurrentPlayer);
 				_weaponButton.GrabFocus();
+				DisableButton(_positionButton);
 			}
 			_inputEvent = null;
 		}
